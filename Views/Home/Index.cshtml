@@ -14,8 +14,25 @@
     <div class="main-container">
         <header class="main-header">
             <img src="~/assets/panasonic_logo.png" alt="Panasonic" class="logo" />
-            <div class="title">Production Management System</div>
-            <div id="current-date" class="date"></div>
+            <img src="~/assets/PROMS_Logo.png" alt="PROMS" class="title-logo" />
+            <div style="display:flex; align-items:center; gap:12px;">
+                <!-- Tombol toggle dark/light -->
+                <button id="theme-toggle" onclick="toggleTheme()" style="
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 20px;
+            padding: 4px 14px;
+            color: #fff;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        ">
+                    🌙 Dark
+                </button>
+                <div id="current-date" class="date"></div>
+            </div>
         </header>
         <main class="main-content">
 
@@ -26,11 +43,11 @@
                     <img src="~/assets/denah_pabrik.png" alt="Factory Floor Plan" />
 
                     <!-- Label Air Conditioner -->
-                    <div style="position:absolute;top:16px;left:20px;z-index:10;
+                    <div id="map-label" style="position:absolute;top:16px;left:20px;z-index:10;
                         font-family:'DIN Pro',Verdana,sans-serif;
                         font-size:0.95rem;font-weight:600;color:#fff;
                         text-shadow:0 1px 4px rgba(0,0,0,0.8);">
-                        Air Conditioner
+                        Audio
                     </div>
 
                     <!-- Legend pojok kanan bawah -->
@@ -175,85 +192,53 @@
                         <div class="achievement-container achievement-vertical">
 
                             <!-- KOTAK CU -->
-                            <div class="achievement-chart-wrapper">
-                                <div style="display:flex; flex-direction:row; align-items:center; gap:10px; width:100%; height:100%;">
-                                    <div class="spedo-wrapper" style="flex:1; min-width:0; height:100%; display:flex; flex-direction:column; align-items:center;">
-                                        <div class="chart-container" style="width:100%; flex:1; min-height:0; max-width:none; margin-right:0; position:relative; overflow:hidden;">
+                            <div class="achievement-chart-wrapper" style="max-width:100% !important;">
+                                <div style="display:flex; flex-direction:row; align-items:center; gap:8px; width:100%; height:100%; padding:0 16px; box-sizing:border-box;">
+
+                                    <!-- LEGEND KIRI -->
+                                    <div style="flex-shrink:0; display:flex; flex-direction:column; justify-content:center; gap:0; min-width:150px;">
+                                        <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.2);">
+                                            <span style="width:16px; height:16px; border-radius:50%; border:3px solid #22C55E; display:inline-block; flex-shrink:0; box-sizing:border-box;"></span>
+                                            <span style="color:rgba(255,255,255,0.8); font-size:1rem; flex:1;">Plan</span>
+                                            <span id="legend-plan-cu" style="color:#fff; font-weight:bold; font-size:1.1rem;">0</span>
+                                        </div>
+                                        <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.2);">
+                                            <span style="width:16px; height:16px; border-radius:50%; border:3px solid #A855F7; display:inline-block; flex-shrink:0; box-sizing:border-box;"></span>
+                                            <span style="color:rgba(255,255,255,0.8); font-size:1rem; flex:1;">Actual</span>
+                                            <span id="legend-actual-cu" style="color:#fff; font-weight:bold; font-size:1.1rem;">0</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- SPEEDOMETER TENGAH -->
+                                    <div style="flex:1; min-width:0; max-width:300px; margin:0 auto; height:100%; display:flex; flex-direction:column; align-items:center;">
+                                        <div style="width:100%; flex:1; min-height:0; position:relative; overflow:hidden;">
                                             <canvas id="chartCU" style="position:absolute; left:0; top:0; width:100% !important; height:100% !important;"></canvas>
                                             <div class="chart-text-center">
                                                 <div class="chart-label"></div>
                                                 <div id="chart-values-cu" class="chart-value"></div>
                                             </div>
-                                            <div class="chart-text-start"></div>
-                                            <div id="chart-end-text-cu" class="chart-text-end" style="opacity: 0;">100</div>
+                                            <div id="chart-end-text-cu" class="chart-text-end" style="opacity:0;"></div>
                                         </div>
                                         <div class="line-badge">CU</div>
                                     </div>
-                                    <div class="legend-and-total">
-                                        <div class="legend-row bordered">
-                                            <span class="legend-dot" style="background:#22C55E; border-color:#22C55E;"></span>
-                                            <span class="legend-key">Plan</span>
-                                            <span class="legend-value"><span id="legend-plan-cu">0</span></span>
+
+                                    <!-- LEGEND KANAN -->
+                                    <div style="flex-shrink:0; display:flex; flex-direction:column; justify-content:center; gap:0; min-width:180px;">
+                                        <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.2);">
+                                            <span id="speed-dot-cu" style="width:16px; height:16px; border-radius:50%; border:3px solid #F59E0B; display:inline-block; flex-shrink:0; box-sizing:border-box;"></span>
+                                            <span style="color:rgba(255,255,255,0.8); font-size:1rem; flex:1;">Speed</span>
+                                            <span style="color:#fff; font-weight:bold; font-size:1.1rem;"><span id="legend-achievement-cu">0</span>%</span>
                                         </div>
-                                        <div class="legend-row bordered">
-                                            <span class="legend-dot" style="background:#A855F7; border-color:#A855F7;"></span>
-                                            <span class="legend-key">Actual</span>
-                                            <span class="legend-value"><span id="legend-actual-cu">0</span></span>
-                                        </div>
-                                        <div class="legend-row bordered speed-row">
-                                            <span class="legend-dot" id="speed-dot-cu" style="background:#F59E0B; border-color:#F59E0B;"></span>
-                                            <span class="legend-key">Speed</span>
-                                            <span class="legend-value"><span id="legend-achievement-cu">0</span>%</span>
-                                        </div>
-                                        <div class="legend-row total-plan-row">
-                                            <span class="legend-dot" style="background:#F59E0B; border-color:#F59E0B;"></span>
-                                            <span class="legend-key">Total Plan</span>
-                                            <span class="legend-value"><span id="total-plan-display-cu">2.370</span></span>
+                                        <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.2);">
+                                            <span style="width:16px; height:16px; border-radius:50%; border:3px solid #F59E0B; display:inline-block; flex-shrink:0; box-sizing:border-box;"></span>
+                                            <span style="color:rgba(255,255,255,0.8); font-size:1rem; flex:1;">Total Plan</span>
+                                            <span id="total-plan-display-cu" style="color:#fff; font-weight:bold; font-size:1.5rem;">2.370</span>
                                         </div>
                                     </div>
+
                                 </div>
                             </div>
-
-                            <!-- KOTAK CS -->
-                            <div class="achievement-chart-wrapper">
-                                <div style="display:flex; flex-direction:row; align-items:center; gap:10px; width:100%; height:100%;">
-                                    <div class="spedo-wrapper" style="flex:1; min-width:0; height:100%; display:flex; flex-direction:column; align-items:center;">
-                                        <div class="chart-container" style="width:100%; flex:1; min-height:0; max-width:none; margin-right:0; position:relative; overflow:hidden;">
-                                            <canvas id="chartCS" style="position:absolute; left:0; top:0; width:100% !important; height:100% !important;"></canvas>
-                                            <div class="chart-text-center">
-                                                <div class="chart-label"></div>
-                                                <div id="chart-values-cs" class="chart-value"></div>
-                                            </div>
-                                            <div class="chart-text-start"></div>
-                                            <div id="chart-end-text-cs" class="chart-text-end" style="opacity: 0;">100</div>
-                                        </div>
-                                        <div class="line-badge">CS</div>
-                                    </div>
-                                    <div class="legend-and-total">
-                                        <div class="legend-row bordered">
-                                            <span class="legend-dot" style="background:#22C55E; border-color:#22C55E;"></span>
-                                            <span class="legend-key">Plan</span>
-                                            <span class="legend-value"><span id="legend-plan-cs">0</span></span>
-                                        </div>
-                                        <div class="legend-row bordered">
-                                            <span class="legend-dot" style="background:#A855F7; border-color:#A855F7;"></span>
-                                            <span class="legend-key">Actual</span>
-                                            <span class="legend-value"><span id="legend-actual-cs">0</span></span>
-                                        </div>
-                                        <div class="legend-row bordered speed-row">
-                                            <span class="legend-dot" id="speed-dot-cu" style="background:#F59E0B; border-color:#F59E0B;"></span>
-                                            <span class="legend-key">Speed</span>
-                                            <span class="legend-value"><span id="legend-achievement-cs">0</span>%</span>
-                                        </div>
-                                        <div class="legend-row total-plan-row">
-                                            <span class="legend-dot" style="background:#F59E0B; border-color:#F59E0B;"></span>
-                                            <span class="legend-key">Total Plan</span>
-                                            <span class="legend-value"><span id="total-plan-display-cs">2.115</span></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
+                            
                         </div>
                     </div>
                 </a>
@@ -268,25 +253,12 @@
                             <div class="quality-chart-wrapper">
                                 <div style="display:flex; flex-direction:row; align-items:flex-start; gap:8px; margin-bottom:6px;">
                                     <b class="quality-line-badge">CU</b>
-                                   
+
                                 </div>
                                 <div id="defect-bar-cu" class="defect-bar-container"></div>
                                 <span style="font-size:0.75rem; color:#cbd5e1; align-self:center;">
                                     <span id="quality-percent-cu">0</span>%
                                     (<span id="defect-count-cu">0</span> defects)
-                                </span>
-                            </div>
-                            <!-- GARIS PEMISAH -->
-                            <div style="width: 1px; background-color: rgba(255,255,255,0.2); margin: 0 8px;"></div>
-                            <!-- CS -->
-                            <div class="quality-chart-wrapper">
-                                <div style="display:flex; flex-direction:row; align-items:flex-start; gap:8px; margin-bottom:6px;">
-                                    <b class="quality-line-badge">CS</b>
-                                </div>
-                                <div id="defect-bar-cs" class="defect-bar-container"></div>
-                                <span style="font-size:0.75rem; color:#cbd5e1; align-self:center;">
-                                    <span id="quality-percent-cs">0</span>%
-                                    (<span id="defect-count-cs">0</span> defects)
                                 </span>
                             </div>
                         </div>
@@ -299,66 +271,36 @@
                             <span>Assembly Loss Time</span>
                         </div>
                         <div class="loss-time-container">
-                            <!-- CU -->
                             <div class="loss-line-wrapper">
-                                <b class="loss-line-badge">CU</b>
-                                <div class="timeline-container">
-                                    <div class="timeline-track-wrapper">
-                                        <div id="timeline-track-cu" class="timeline-track">
-                                            <div id="timeline-progress-cu" class="timeline-progress"></div>
+                                <!-- Baris atas: badge kiri + timeline kanan -->
+                                <div style="display:flex; flex-direction:row; align-items:center; gap:10px; flex:1 1 0; min-height:0;">
+                                    <b class="loss-line-badge">CU</b>
+                                    <div class="timeline-container">
+                                        <div class="timeline-track-wrapper">
+                                            <div id="timeline-track-cu" class="timeline-track">
+                                                <div id="timeline-progress-cu" class="timeline-progress"></div>
+                                            </div>
+                                            <div class="timeline-minutes" id="timeline-minutes-cu"></div>
                                         </div>
-                                        <div class="timeline-minutes" id="timeline-minutes-cu"></div>
+                                        <div class="timeline-hours"></div>
                                     </div>
-                                    <div class="timeline-hours"></div>
                                 </div>
+                                <!-- Baris bawah: legend -->
                                 <div class="loss-summary">
-                                    <div class="loss-summary-row">
-                                        <span class="legend-color-box" style="background-color: #d90429; width:12px; height:12px; display:inline-block;"></span>
-                                        <span>Loss Time</span>
-                                        <span id="cu-loss-time">0</span>
+                                    <div class="loss-summary-item">
+                                        <span class="loss-legend-dot" style="background:#4F86F3;"></span>
+                                        <span class="loss-legend-label">Load Time</span>
+                                        <span id="cu-load-time" class="loss-legend-value">0</span>
                                     </div>
-                                    <div class="loss-summary-row">
-                                        <span class="legend-color-box" style="background-color: #4F86F3; width:12px; height:12px; display:inline-block;"></span>
-                                        <span>Load Time</span>
-                                        <span id="cu-load-time">0</span>
+                                    <div class="loss-summary-item">
+                                        <span class="loss-legend-dot" style="background:#d90429;"></span>
+                                        <span class="loss-legend-label">Loss Time</span>
+                                        <span id="cu-loss-time" class="loss-legend-value">0</span>
                                     </div>
-                                    <div class="loss-summary-row" style="border-bottom:none;">
-                                        <span class="legend-color-box" style="width:12px; height:12px; display:inline-block; visibility:hidden;"></span>
-                                        <span>Working Time</span>
-                                        <span id="cu-working-time">0</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <hr style="border: none; border-top: 1px solid rgba(255, 255, 255, 0.3); margin: 4px 8px;" />
-
-                            <!-- CS -->
-                            <div class="loss-line-wrapper">
-                                <b class="loss-line-badge">CS</b>
-                                <div class="timeline-container">
-                                    <div class="timeline-track-wrapper">
-                                        <div id="timeline-track-cs" class="timeline-track">
-                                            <div id="timeline-progress-cs" class="timeline-progress"></div>
-                                        </div>
-                                        <div class="timeline-minutes" id="timeline-minutes-cs"></div>
-                                    </div>
-                                    <div class="timeline-hours"></div>
-                                </div>
-                                <div class="loss-summary">
-                                    <div class="loss-summary-row">
-                                        <span class="legend-color-box" style="background-color: #d90429; width:12px; height:12px; display:inline-block;"></span>
-                                        <span>Loss Time</span>
-                                        <span id="cs-loss-time">0</span>
-                                    </div>
-                                    <div class="loss-summary-row">
-                                        <span class="legend-color-box" style="background-color: #4F86F3; width:12px; height:12px; display:inline-block;"></span>
-                                        <span>Load Time</span>
-                                        <span id="cs-load-time">0</span>
-                                    </div>
-                                    <div class="loss-summary-row" style="border-bottom:none;">
-                                        <span class="legend-color-box" style="width:12px; height:12px; display:inline-block; visibility:hidden;"></span>
-                                        <span>Working Time</span>
-                                        <span id="cs-working-time">0</span>
+                                    <div class="loss-summary-item">
+                                        <span class="loss-legend-dot" style="visibility:hidden;"></span>
+                                        <span class="loss-legend-label">Working Time</span>
+                                        <span id="cu-working-time" class="loss-legend-value">0</span>
                                     </div>
                                 </div>
                             </div>
@@ -369,15 +311,14 @@
             </div> <!-- PENUTUP right-column -->
         </main>
         <footer style="flex: 0 0 auto; text-align: center; padding: 0px 0 25px 0; font-size: 0.9rem; color:#cbd5e1;">
-            ©2026 - Panasonic Manufacturing Indonesia (PMI) - AC BU
+            ©2026 - Panasonic Manufacturing Indonesia (PMI) - Audio BU
         </footer>
     </div>
 
     <script src="~/lib/chartjs/chart.umd.min.js"></script>
     <script type="text/javascript">
-        let chartCU, chartCS, lossChartCU, lossChartCS;
+        let chartCU, lossChartCU;
         let lastDataCU = { actual: 0, plan: 0 };
-        let lastDataCS = { actual: 0, plan: 0 };
         const colorPalette = [
             'rgba(255, 99, 132, 0.7)',
             'rgba(54, 162, 235, 0.7)',
@@ -526,8 +467,8 @@
             else return '#d90429';
         }
 
-        function createOrUpdateChart(canvasId, chartInstance, actual, dailyPlan) {
-            const maxDaily = (canvasId === 'chartCU') ? 2370 : 2115;
+        function createOrUpdateChart(canvasId, chartInstance, actual, dailyPlan, totalPlan) {
+            const maxDaily = totalPlan || ((canvasId === 'chartCU') ? 2370 : 2115);
             const percentage = dailyPlan > 0 ? (actual / dailyPlan) * 100 : 0;
             const cappedNeedlePercentage = Math.min(percentage, 120);
             const actualBarPercentage = (actual / maxDaily) * 100;
@@ -640,7 +581,7 @@
                 ctx.beginPath();
                 ctx.moveTo(x1, y1);
                 ctx.lineTo(x2, y2);
-                ctx.strokeStyle = '#fff';
+                ctx.strokeStyle = document.body.classList.contains('light-mode') ? '#1a1a2e' : '#fff';
                 ctx.lineWidth = isMainTick ? 2 : 1.5;
                 ctx.stroke();
             }
@@ -663,7 +604,9 @@
                 glowGradient.addColorStop(1, 'rgba(100, 150, 255, 0)');
                 ctx.fillStyle = glowGradient;
                 ctx.fillRect(x - 15, y - 15, 30, 30);
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                    ctx.fillStyle = document.body.classList.contains('light-mode')
+        ? 'rgba(20, 20, 40, 0.9)'
+        : 'rgba(255, 255, 255, 0.9)';
                 ctx.font = `bold ${9 * scale}px Arial`;
                 ctx.fillText(numbers[i], x, y);
             }
@@ -687,7 +630,8 @@
             ctx.beginPath();
             ctx.moveTo(centerX, centerY);
             ctx.lineTo(needleX, needleY);
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+                    const isLight = document.body.classList.contains('light-mode');
+        ctx.strokeStyle = isLight ? 'rgba(20, 20, 40, 0.9)' : 'rgba(255, 255, 255, 0.95)';
             ctx.lineWidth = 3;
             ctx.lineCap = 'round';
             ctx.stroke();
@@ -776,8 +720,8 @@
             const trackElement = document.getElementById(`timeline-track-${lineId}`);
             const progressElement = document.getElementById(`timeline-progress-${lineId}`);
             const minutesContainer = document.getElementById(`timeline-minutes-${lineId}`);
-            const hoursElement = document.querySelector(`#timeline-track-${lineId}`).closest('.timeline-container').querySelector('.timeline-hours');
-            if (!trackElement || !hoursElement || !progressElement || !minutesContainer) return;
+            const hoursElement = document.querySelector(`#timeline-track-${lineId}`)?.closest('.timeline-container')?.querySelector('.timeline-hours') || null;
+            if (!trackElement || !progressElement || !minutesContainer) return;
             const now = new Date();
             const startHour = 7;
             const endOfDayHour = 16;
@@ -895,13 +839,10 @@
                 const data = await response.json();
 
                 const displayPlanCU = Math.min(data.lineCU.totalPlan, data.lineCU.dailyPlan);
-                chartCU = createOrUpdateChart('chartCU', chartCU, data.lineCU.totalActual, displayPlanCU);
-                lastDataCU = { actual: data.lineCU.totalActual, plan: displayPlanCU };
+                chartCU = createOrUpdateChart('chartCU', chartCU, data.lineCU.totalActual, displayPlanCU, data.lineCU.totalPlan);
+                lastDataCU = { actual: data.lineCU.totalActual, plan: displayPlanCU, totalPlan: data.lineCU.totalPlan };
 
-                const displayPlanCS = Math.min(data.lineCS.totalPlan, data.lineCS.dailyPlan);
-                chartCS = createOrUpdateChart('chartCS', chartCS, data.lineCS.totalActual, displayPlanCS);
-                lastDataCS = { actual: data.lineCS.totalActual, plan: displayPlanCS };
-
+                
                 const cuDefectsByCategory = data.lineCU.defectsByCategory || [
                     {category: 'Preparing', count: 5}, {category: 'Gas Leak', count: 3},
                     {category: 'Running', count: 8}, {category: 'Inner', count: 2},
@@ -912,61 +853,19 @@
                 const qualityRateCU = data.lineCU.totalActual > 0 ? ((data.lineCU.totalActual - totalDefectsCU) / data.lineCU.totalActual * 100) : 100;
                 document.getElementById('quality-percent-cu').textContent = qualityRateCU.toFixed(0);
                 document.getElementById('defect-count-cu').textContent = totalDefectsCU;
-
-                const csDefectsByCategory = data.lineCS.defectsByCategory || [
-                    {category: 'Chassis', count: 4}, {category: 'Preparing', count: 6},
-                    {category: 'Running', count: 7}, {category: 'Final', count: 3}
-                ];
-                renderDefectBar('defect-bar-cs', csDefectsByCategory);
-                const totalDefectsCS = csDefectsByCategory.reduce((sum, d) => sum + d.count, 0);
-                const qualityRateCS = data.lineCS.totalActual > 0 ? ((data.lineCS.totalActual - totalDefectsCS) / data.lineCS.totalActual * 100) : 100;
-                document.getElementById('quality-percent-cs').textContent = qualityRateCS.toFixed(0);
-                document.getElementById('defect-count-cs').textContent = totalDefectsCS;
-
+                
                 const lossTimeCU = data.lossTimeCU || {};
-                const lossTimeCS = data.lossTimeCS || {};
 
                 document.getElementById('cu-working-time').textContent = lossTimeCU.workingTime ?? 0;
                 document.getElementById('cu-loss-time').textContent = lossTimeCU.lossTime ?? 0;
                 document.getElementById('cu-load-time').textContent = lossTimeCU.loadTime ?? 0;
-                if (lossTimeCU && Object.keys(lossTimeCU).length > 0) updateAssemblyTimeline('cu', lossTimeCU);
-
-                document.getElementById('cs-working-time').textContent = lossTimeCS.workingTime ?? 0;
-                document.getElementById('cs-loss-time').textContent = lossTimeCS.lossTime ?? 0;
-                document.getElementById('cs-load-time').textContent = lossTimeCS.loadTime ?? 0;
-                if (lossTimeCS && Object.keys(lossTimeCS).length > 0) updateAssemblyTimeline('cs', lossTimeCS);
-
+                        console.log('lossTimeCU:', JSON.stringify(lossTimeCU));
+        if (lossTimeCU && Object.keys(lossTimeCU).length > 0) updateAssemblyTimeline('cu', lossTimeCU);
+                
                 const now = new Date();
-                const indoorMarker = document.getElementById('indoor-unit-marker');
                 const outdoorMarker = document.getElementById('outdoor-unit-marker');
                 const middayAlertTime = new Date(now); middayAlertTime.setHours(12, 0, 0, 0);
                 const finalAlertTime = new Date(now); finalAlertTime.setHours(15, 40, 0, 0);
-
-                // CS alerts
-                const csDetailsContainer = indoorMarker.querySelector('.balloon-details');
-                let csAlertReasons = [], csTargetIds = [];
-                const csMiddayCondition = (now >= middayAlertTime && data.lineCS.totalActual < (data.lineCS.totalPlan / 2));
-                const csFinalCondition = (now >= finalAlertTime && (data.lineCS.dailyPlan - data.lineCS.totalActual) > 100);
-                const csWorkingTime = parseFloat(data.lossTimeCS.workingTime) || 0;
-                const csLoadTime = parseFloat(data.lossTimeCS.loadTime) || 0;
-                const csLoadTimeRatio = csWorkingTime > 0 ? (csLoadTime / csWorkingTime) * 100 : 100;
-                if (csMiddayCondition || csFinalCondition) {
-                    csAlertReasons.push(csMiddayCondition ? 'Midday production achievement was below target.' : 'The end-of-day production deficit exceeded 100 units.');
-                    csTargetIds.push('assembly-achievement-card');
-                }
-                if (csLoadTimeRatio < 80) {
-                    csAlertReasons.push(`Working time efficiency below 80% (<b>${csLoadTimeRatio.toFixed(0)}%</b>).`);
-                    csTargetIds.push('assembly-loss-time-card');
-                }
-                if (csAlertReasons.length > 0) {
-                    indoorMarker.classList.add('alert-balloon');
-                    if (csDetailsContainer) csDetailsContainer.innerHTML = `<strong>:</strong><br>${csAlertReasons.join('<br>')}`;
-                    alertDetails.set('indoor-unit-marker', { type: 'assembly', targets: [...new Set(csTargetIds)] });
-                } else {
-                    indoorMarker.classList.remove('alert-balloon', 'expanded');
-                    if (csDetailsContainer) csDetailsContainer.innerHTML = '';
-                    alertDetails.delete('indoor-unit-marker');
-                }
 
                 // CU alerts
                 const cuDetailsContainer = outdoorMarker.querySelector('.balloon-details');
@@ -997,6 +896,27 @@
             } catch (error) { console.error("Could not fetch data:", error); }
         }
 
+                function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('theme-toggle');
+            if (body.classList.contains('light-mode')) {
+                body.classList.remove('light-mode');
+                btn.textContent = '🌙 Dark';
+                localStorage.setItem('theme', 'dark');
+                // Kembalikan warna putih
+                document.getElementById('map-label').style.color = '#fff';
+                document.getElementById('map-label').style.textShadow = '0 1px 4px rgba(0,0,0,0.8)';
+            } else {
+                body.classList.add('light-mode');
+                btn.textContent = '☀️ Light';
+                localStorage.setItem('theme', 'light');
+                // Ganti ke warna gelap
+                document.getElementById('map-label').style.color = '#1a1a2e';
+                document.getElementById('map-label').style.textShadow = '0 1px 3px rgba(255,255,255,0.3)';
+            }
+            createOrUpdateChart('chartCU', null, lastDataCU.actual, lastDataCU.plan, lastDataCU.totalPlan);
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             setDate();
             setInterval(setDate, 1000);
@@ -1012,10 +932,9 @@
 
             const achievementCard = document.getElementById('assembly-achievement-card');
             if (achievementCard) {
-                new ResizeObserver(() => {
-                    createOrUpdateChart('chartCU', null, lastDataCU.actual, lastDataCU.plan);
-                    createOrUpdateChart('chartCS', null, lastDataCS.actual, lastDataCS.plan);
-                }).observe(achievementCard);
+                        new ResizeObserver(() => {
+            createOrUpdateChart('chartCU', null, lastDataCU.actual, lastDataCU.plan, lastDataCU.totalPlan);
+        }).observe(achievementCard);
             }
 
             const mapCard = document.querySelector('.map-card');

@@ -406,55 +406,118 @@
 
 .loss-line-wrapper {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 8px;
+    flex-direction: column; /* ← kolom: baris atas + baris bawah */
     flex: 1 1 0;
     min-height: 0;
     overflow: hidden;
+    padding: 4px 8px;
+    gap: 4px;
 }
 
-.loss-summary {   /*loss time*/
+.loss-top-row {
     display: flex;
-    flex-direction: column;
-    gap: 0;
-    font-size: 0.8rem; /* ukuran font label (Loss Time, Load Time, dst) — kecilkan di sini */
-    color: #fff;
-    flex-shrink: 0;
-    min-width: 155px; /* lebar kotak legend — perkecil untuk menghemat ruang */
-    margin-left: auto; /* dorong legend sejauh mungkin ke kanan */
+    flex-direction: row;
+    align-items: stretch;
+    gap: 10px;
+    flex: 1 1 0;
+    min-height: 0;
 }
+
+    .loss-line-wrapper > .loss-line-badge {
+        align-self: flex-start;
+        margin-bottom: 2px;
+    }
+
+.loss-summary { /*loss time*/
+    display: flex;
+    flex-direction: row;
+    justify-content: center; /* tengah */
+    align-items: flex-start;
+    gap: 140px; /* jarak antar item */
+    flex-shrink: 0;
+    padding: 4px 0 2px 0;
+}
+
+.loss-summary-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.2); /* garis bawah tiap item */
+    font-size: 0.85rem;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.loss-legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Label teks */
+.loss-legend-label {
+    color: rgba(255,255,255,0.8);
+}
+
+.loss-legend-value {
+    font-weight: bold;
+    color: #fff;
+    margin-left: 2px;
+}
+.timeline-track-wrapper {
+    flex: 1 1 0;
+    min-height: 120px; /* ← height minimum eksplisit ninggiin bar loss time */
+    position: relative;
+    width: 100%;
+}
+    .loss-summary-item:last-child {
+        border-right: none;
+        padding-right: 0;
+        margin-right: 0;
+    }
+
+    .loss-summary-item span:last-child {
+        font-weight: bold;
+        margin-left: 2px;
+    }
 
 .loss-summary-row {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 0;
+    padding: 6px 16px;
     border-bottom: 1px solid rgba(255,255,255,0.2);
     width: 100%;
 }
 
-    .loss-summary-row span:last-child { /*Legen nya loss time yang jumlah*/
-        margin-left: auto;
+    .loss-summary-row span:last-child {
         font-weight: bold;
         font-size: 0.85rem;
+        margin-left: 3px;
     }
 
 .timeline-container {
     flex: 1 1 0;
     min-width: 0;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
 }
 
 .timeline-track {
-    width: 100%;
-    height: 55px;
-    background-color: #3D4360;
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(79, 134, 243, 0.25);
     overflow: hidden;
-    border-bottom: none;
+    border-radius: 4px;
 }
 
 .break-marker {
@@ -472,40 +535,33 @@
     position: absolute;
     left: 0;
     top: 0;
-    border-bottom: 3px solid #d90429;
+    border-bottom: 4px solid #d90429; /* ← garis merah di bawah biru */
     box-sizing: border-box;
-    border-top: 3px solid #4F86F3;
 }
 
 .loss-marker {
     position: absolute;
     height: 100%;
     background-color: #d90429;
-    transition: all 0.5s ease-in-out;
-    z-index: 1;
+    z-index: 3;
     box-sizing: border-box;
-    border-bottom: 3px solid #4F86F3;
-    border-top: none;
+    border-bottom: 4px solid #4F86F3;
 }
 
 .timeline-hours {
     display: flex;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: bold;
     color: #e0e1dd;
+    margin-top: 4px; /* ← jarak antara bar dan label jam */
+    flex-shrink: 0;
 }
 
     .timeline-hours span {
         flex: 1;
         text-align: center;
-        transform: none;
-        font-size: 0.85rem;
+        font-size: 0.8rem;
     }
-
-.timeline-track-wrapper {
-    position: relative;
-    padding-bottom: 7px;
-}
 
 .timeline-minutes {
     position: absolute;
@@ -1260,15 +1316,16 @@ a.card-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 42px;
+    min-width: 52px;
+    height: 52px;
     background-color: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255,255,255,0.9);
     border-radius: 6px;
-    padding: 4px 14px;
-    font-size: 1.3rem;
+    font-size: 1.1rem;
     font-weight: bold;
     color: #fff;
     flex-shrink: 0;
+    align-self: center; /* ← sejajar tengah vertikal */
 }
 
 tr.row-green, tr.row-yellow, tr.row-red {
@@ -1419,3 +1476,271 @@ tr.row-green, tr.row-yellow, tr.row-red {
     margin-bottom: 6px; /* jarak antara badge dan bar pertama */
     box-sizing: border-box;
 }
+
+#assembly-achievement-card .achievement-container {
+    padding-bottom: 0 !important;
+}
+
+#assembly-achievement-card .achievement-chart-wrapper {
+    max-width: 100% !important;
+}
+
+.title-logo {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* ===== LIGHT MODE ===== */
+body.light-mode {
+    background-color: #b8cdd1;
+    color: #1a1a2e;
+}
+
+    body.light-mode .main-container {
+        background-image: url('/assets/BG_Light.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    /* Header — transparan supaya ikut warna BG */
+    body.light-mode .main-header {
+        background-color: rgba(180, 210, 215, 0.85);
+        border-bottom: 2px solid rgba(0,0,0,0.1);
+    }
+
+        body.light-mode .main-header .date {
+            color: #1a1a2e;
+        }
+
+    body.light-mode .title-logo {
+        filter: brightness(0) saturate(100%) invert(13%) sepia(50%) saturate(800%) hue-rotate(200deg);
+    }
+
+    body.light-mode .logo {
+        filter: brightness(0);
+    }
+
+    body.light-mode #theme-toggle {
+        border-color: rgba(30,60,60,0.5);
+        color: #1a1a2e;
+    }
+
+    /* Widget card — hijau telor asin */
+    body.light-mode .widget-card {
+        background-color: rgba(178, 220, 215, 0.75);
+        border: 1px solid rgba(120, 180, 175, 0.8);
+        backdrop-filter: blur(8px);
+    }
+
+    /* Semua judul card */
+    body.light-mode .widget-title-left,
+    body.light-mode .widget-title-left span {
+        color: #1a1a2e;
+    }
+
+    /* Machine efficiency table */
+    body.light-mode .machine-efficiency-table table {
+        color: #1a1a2e;
+    }
+
+    body.light-mode .machine-efficiency-table th {
+        background-color: rgba(150, 200, 195, 0.9);
+        color: #1a1a2e;
+        border-bottom: 2px solid #2a5050;
+    }
+
+    body.light-mode .machine-efficiency-table td {
+        color: #1a1a2e;
+    }
+
+        body.light-mode .machine-efficiency-table td:nth-child(2) {
+            color: #1a1a2e;
+        }
+
+    body.light-mode .machine-efficiency-table tbody tr:nth-child(odd) {
+        background-color: rgba(0,80,70,0.06);
+    }
+
+    body.light-mode .machine-efficiency-table tbody tr:nth-child(even) {
+        background-color: rgba(0,80,70,0.02);
+    }
+
+    /* Map card */
+    body.light-mode .map-card {
+        border: 1px solid rgba(100,160,155,0.6);
+    }
+
+    /* Timeline */
+    body.light-mode .timeline-track {
+        background-color: rgba(79, 134, 243, 0.15);
+    }
+
+    body.light-mode .timeline-hours span {
+        color: #1a1a2e;
+    }
+
+    /* Loss summary */
+    body.light-mode .loss-summary-row {
+        border-bottom: 1px solid rgba(0,0,0,0.15);
+    }
+
+        body.light-mode .loss-summary-row span {
+            color: #1a1a2e;
+        }
+
+    /* Badge CU/CS */
+    body.light-mode .loss-line-badge,
+    body.light-mode .line-badge {
+        border-color: rgba(20,60,60,0.7);
+        color: #1a1a2e;
+    }
+
+    body.light-mode .quality-line-badge {
+        border-color: rgba(20,60,60,0.7);
+        color: #1a1a2e;
+    }
+
+    /* Defect bar */
+    body.light-mode .defect-bar-label {
+        color: #1a1a2e;
+    }
+
+    body.light-mode .defect-bar-value {
+        color: #1a1a2e;
+    }
+
+    body.light-mode .defect-bar-track {
+        background: rgba(0,0,0,0.1);
+    }
+
+    /* Legend assembly achievement */
+    body.light-mode .legend-row .legend-key {
+        color: #1a1a2e;
+    }
+
+    body.light-mode .legend-row .legend-value {
+        color: #1a1a2e;
+    }
+
+    body.light-mode #total-plan-display-cu,
+    body.light-mode #total-plan-display-cs {
+        color: #1a1a2e !important;
+    }
+
+    /* Quality defect percent text */
+    body.light-mode #quality-percent-cu,
+    body.light-mode #quality-percent-cs,
+    body.light-mode #defect-count-cu,
+    body.light-mode #defect-count-cs {
+        color: #1a1a2e;
+    }
+
+    body.light-mode .quality-chart-wrapper span {
+        color: #1a1a2e !important;
+    }
+
+    /* Footer */
+    body.light-mode footer {
+        color: #1a1a2e !important;
+    }
+
+    /* HR pemisah */
+    body.light-mode hr {
+        border-top: 1px solid rgba(0,0,0,0.15) !important;
+    }
+
+    /* Legend peta */
+    body.light-mode .legend-label {
+        color: #1a1a2e;
+    }
+
+    /* Air conditioner label */
+    body.light-mode .map-card > div[style*="color:#fff"] {
+        color: #1a1a2e !important;
+        text-shadow: 0 1px 4px rgba(255,255,255,0.5);
+    }
+
+    /* Loss time numbers */
+    body.light-mode #cu-loss-time,
+    body.light-mode #cu-load-time,
+    body.light-mode #cu-working-time,
+    body.light-mode #cs-loss-time,
+    body.light-mode #cs-load-time,
+    body.light-mode #cs-working-time {
+        color: #1a1a2e;
+    }
+
+    /* Tombol toggle */
+    body.light-mode #theme-toggle {
+        border-color: #1a1a2e !important;
+        color: #1a1a2e !important;
+        background-color: rgba(150, 200, 195, 0.5) !important;
+    }
+
+    /* Speed % */
+    body.light-mode #legend-achievement-cu,
+    body.light-mode #legend-achievement-cs {
+        color: #1a1a2e !important;
+    }
+
+    /* Semua legend-value di achievement */
+    body.light-mode .legend-and-total .legend-row .legend-value,
+    body.light-mode .legend-and-total .legend-row .legend-value span {
+        color: #1a1a2e !important;
+    }
+
+    body.light-mode .legend-row.speed-row .legend-value {
+        color: #1a1a2e !important;
+    }
+
+    body.light-mode .legend-row.total-plan-row .legend-value {
+        color: #1a1a2e !important;
+    }
+
+    /* Override semua inline style warna putih di Assembly Achievement */
+    body.light-mode #assembly-achievement-card [style*="color:#fff"],
+    body.light-mode #assembly-achievement-card [style*="color: #fff"],
+    body.light-mode #assembly-achievement-card [style*="color:rgba(255,255,255"],
+    body.light-mode #assembly-achievement-card [style*="color: rgba(255, 255, 255"] {
+        color: #1a1a2e !important;
+    }
+
+    /* Loss time legend */
+    body.light-mode .loss-legend-label {
+        color: #1a1a2e !important;
+    }
+
+    body.light-mode .loss-legend-value {
+        color: #1a1a2e !important;
+    }
+
+    body.light-mode .loss-summary-item {
+        color: #1a1a2e !important;
+        border-bottom-color: rgba(0,0,0,0.15) !important;
+    }
+
+    /* Semua span di dalam loss-summary */
+    body.light-mode .loss-summary * {
+        color: #1a1a2e !important;
+    }
+
+    body.light-mode #map-label {
+        color: #1a1a2e !important;
+        text-shadow: 0 1px 3px rgba(255,255,255,0.3) !important;
+    }
+
+    body.light-mode .map-card [style*="color:#fff"] {
+        color: #1a1a2e !important;
+        text-shadow: 0 1px 3px rgba(255,255,255,0.4) !important;
+    }
+
+    body.light-mode #map-label {
+        color: #ffffff !important;
+        text-shadow: 0 0 8px #000, 0 0 8px #000, 2px 2px 4px #000 !important;
+    }
