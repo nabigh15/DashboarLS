@@ -15,6 +15,7 @@
         <header class="main-header">
             <img src="~/assets/panasonic_logo.png" alt="Panasonic" class="logo" />
             <img src="~/assets/PROMS_Logo.png" alt="PROMS" class="title-logo" />
+<<<<<<< HEAD
             <div style="display:flex; align-items:center; gap:12px;">
                 <!-- Tombol toggle dark/light -->
                 <button id="theme-toggle" onclick="toggleTheme()" style="
@@ -33,6 +34,9 @@
                 </button>
                 <div id="current-date" class="date"></div>
             </div>
+=======
+            <div id="current-date" class="date"></div>
+>>>>>>> 72a83a935b0cb5a031a7f6a7f429a73ac4ea1def
         </header>
         <main class="main-content">
 
@@ -425,10 +429,11 @@
                 const balloon = document.getElementById(balloonId);
                 if (balloon) {
                     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                    const startX = balloon.offsetLeft + balloon.offsetWidth / 2;
-                    const startY = balloon.classList.contains('tacked-from-top')
-                        ? balloon.offsetTop
-                        : balloon.offsetTop + balloon.offsetHeight;
+                    // SESUDAH - pakai getBoundingClientRect untuk akurasi
+const containerRect = container.getBoundingClientRect();
+const balloonRect = balloon.getBoundingClientRect();
+const startX = balloonRect.left - containerRect.left + balloonRect.width / 2;
+        const startY = balloonRect.top - containerRect.top + balloonRect.height / 2;
                             const target = arrowTargets[balloonId] || machineCoordinates[balloonId];
         const endX = (target.x / 100) * containerWidth;
         const endY = (target.y / 100) * containerHeight;
