@@ -1319,11 +1319,8 @@ a.card-link {
     min-width: 52px;
     height: 52px;
     background-color: transparent;
-<<<<<<< HEAD
     border: 1px solid rgba(255,255,255,0.9);
-=======
     border: 1px solid rgba(255, 255, 255, 0.9);
->>>>>>> 72a83a935b0cb5a031a7f6a7f429a73ac4ea1def
     border-radius: 6px;
     font-size: 1.1rem;
     font-weight: bold;
@@ -1490,8 +1487,6 @@ tr.row-green, tr.row-yellow, tr.row-red {
     max-width: 100% !important;
 }
 
-=======
->>>>>>> 72a83a935b0cb5a031a7f6a7f429a73ac4ea1def
 .title-logo {
     height: 32px;
     width: auto;
@@ -1500,7 +1495,6 @@ tr.row-green, tr.row-yellow, tr.row-red {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-<<<<<<< HEAD
 }
 
 /* ===== LIGHT MODE ===== */
@@ -1737,21 +1731,6 @@ body.light-mode {
     body.light-mode .loss-summary * {
         color: #1a1a2e !important;
     }
+    
 
-    body.light-mode #map-label {
-        color: #1a1a2e !important;
-        text-shadow: 0 1px 3px rgba(255,255,255,0.3) !important;
-    }
 
-    body.light-mode .map-card [style*="color:#fff"] {
-        color: #1a1a2e !important;
-        text-shadow: 0 1px 3px rgba(255,255,255,0.4) !important;
-    }
-
-    body.light-mode #map-label {
-        color: #ffffff !important;
-        text-shadow: 0 0 8px #000, 0 0 8px #000, 2px 2px 4px #000 !important;
-    }
-=======
-}
->>>>>>> 72a83a935b0cb5a031a7f6a7f429a73ac4ea1def
