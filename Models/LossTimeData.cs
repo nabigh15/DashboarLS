@@ -1,4 +1,4 @@
-﻿namespace DashboardAC.Models
+﻿namespace DashboardLS.Models
 {
     public class LossTimeData
     {

@@ -23,14 +23,14 @@
     justify-content: space-between;
     align-items: center;
     background-color: #2E3250;
-    padding: 25px 20px;     /*tinggi header*/
+    padding: 25px 20px; /*tinggi header*/
     position: relative;
     border-bottom: 2px solid rgba(255,255,255,0.2);
     box-sizing: border-box;
 }
 
     .main-header .logo { /*logo panasonic*/
-        height: 24px;  /*ukuran*/
+        height: 24px; /*ukuran*/
         width: auto;
         object-fit: contain;
         filter: brightness(0) invert(1);
@@ -113,7 +113,7 @@
         }
 
         /* Achievement & Quality bagi rata sisa tinggi */
-        .right-column > a:nth-child(1) { 
+        .right-column > a:nth-child(1) {
             flex: 0 0 30% !important; /*atur tinggi assembly achievment*/
         }
 
@@ -174,7 +174,7 @@
     margin-top: 0px;
     align-items: stretch;
     padding-left: 0px;
-    padding-bottom: 35px;
+    padding-bottom: 8px;
     overflow: visible;
 }
 
@@ -406,36 +406,40 @@
 
 .loss-line-wrapper {
     display: flex;
-    flex-direction: column; /* ← kolom: baris atas + baris bawah */
+    flex-direction: column;
     flex: 1 1 0;
-    min-height: 0;
+    min-height: 150;
     overflow: hidden;
     padding: 4px 8px;
     gap: 4px;
 }
 
-.loss-top-row {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 10px;
-    flex: 1 1 0;
-    min-height: 0;
-}
-
-    .loss-line-wrapper > .loss-line-badge {
-        align-self: flex-start;
-        margin-bottom: 2px;
-    }
-
 .loss-summary { /*loss time*/
     display: flex;
-    flex-direction: row;
-    justify-content: center; /* tengah */
-    align-items: flex-start;
-    gap: 140px; /* jarak antar item */
+    flex-direction: column;
+    gap: 0;
+    font-size: 0.8rem; /* ukuran font label (Loss Time, Load Time, dst) — kecilkan di sini */
+    color: #fff;
     flex-shrink: 0;
-    padding: 4px 0 2px 0;
+    min-width: 100px; /* lebar kotak legend — perkecil untuk menghemat ruang */
+    margin-left: auto; /* dorong legend sejauh mungkin ke kanan */
+}
+
+.loss-summary-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    flex-shrink: 0;
+    min-width: 160px;
+}
+
+.loss-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 2px 0 0 0;
+    gap: 0;
 }
 
 .loss-summary-item {
@@ -443,81 +447,46 @@
     flex-direction: row;
     align-items: center;
     gap: 6px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid rgba(255,255,255,0.2); /* garis bawah tiap item */
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
     font-size: 0.85rem;
-    color: #fff;
     white-space: nowrap;
 }
 
-.loss-legend-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 2px;
-    display: inline-block;
-    flex-shrink: 0;
-}
-
-/* Label teks */
-.loss-legend-label {
-    color: rgba(255,255,255,0.8);
-}
-
-.loss-legend-value {
-    font-weight: bold;
-    color: #fff;
-    margin-left: 2px;
-}
-.timeline-track-wrapper {
-    flex: 1 1 0;
-    min-height: 120px; /* ← height minimum eksplisit ninggiin bar loss time */
-    position: relative;
-    width: 100%;
-}
     .loss-summary-item:last-child {
-        border-right: none;
-        padding-right: 0;
-        margin-right: 0;
-    }
-
-    .loss-summary-item span:last-child {
-        font-weight: bold;
-        margin-left: 2px;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
     }
 
 .loss-summary-row {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 16px;
+    padding: 4px 0;
     border-bottom: 1px solid rgba(255,255,255,0.2);
     width: 100%;
 }
 
-    .loss-summary-row span:last-child {
+    .loss-summary-row span:last-child { /*Legen nya loss time yang jumlah*/
+        margin-left: auto;
         font-weight: bold;
         font-size: 0.85rem;
-        margin-left: 3px;
     }
 
 .timeline-container {
     flex: 1 1 0;
     min-width: 0;
-    min-height: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
 }
 
 .timeline-track {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(79, 134, 243, 0.25);
+    width: 100%;
+    height: 100px;   /*atur tinggi loss time barnya asek*/
+    background-color: #3D4360;
+    position: relative;
     overflow: hidden;
-    border-radius: 4px;
+    border-bottom: none;
 }
 
 .break-marker {
@@ -535,33 +504,42 @@
     position: absolute;
     left: 0;
     top: 0;
-    border-bottom: 4px solid #d90429; /* ← garis merah di bawah biru */
+    border-bottom: 3px solid #d90429;
     box-sizing: border-box;
+    border-top: 3px solid #4F86F3;
 }
 
 .loss-marker {
     position: absolute;
     height: 100%;
     background-color: #d90429;
-    z-index: 3;
+    transition: all 0.5s ease-in-out;
+    z-index: 1;
     box-sizing: border-box;
-    border-bottom: 4px solid #4F86F3;
+    border-bottom: 3px solid #4F86F3;
+    border-top: none;
 }
 
 .timeline-hours {
     display: flex;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: bold;
     color: #e0e1dd;
-    margin-top: 4px; /* ← jarak antara bar dan label jam */
-    flex-shrink: 0;
 }
 
     .timeline-hours span {
         flex: 1;
         text-align: center;
-        font-size: 0.8rem;
+        transform: none;
+        font-size: 0.85rem;
     }
+
+.timeline-track-wrapper {
+    flex: 1 1 0;
+    min-height: 0px; /* lebih kecil karena ada 2 line */
+    position: relative;
+    width: 100%;
+}
 
 .timeline-minutes {
     position: absolute;
@@ -844,12 +822,24 @@
         text-align: center;
         position: sticky;
         top: 0;
-        background-color: #3D4360;
+        background-color: #1e2a4a;
         z-index: 3;
         border-bottom: 2px solid #fff;
         padding: 12px 6px;
         white-space: nowrap;
     }
+
+    .machine-efficiency-table tbody tr {
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+        .machine-efficiency-table tbody tr:nth-child(odd) {
+            background-color: rgba(255,255,255,0.04);
+        }
+
+        .machine-efficiency-table tbody tr:nth-child(even) {
+            background-color: rgba(255,255,255,0.08);
+        }
 
         /* Sembunyikan kolom nomor urut */
         .machine-efficiency-table th:nth-child(1),
@@ -858,8 +848,8 @@
         }
 
         .machine-efficiency-table th:nth-child(2),
-        .machine-efficiency-table td:nth-child(2) { 
-            width: 18% !important;  /*jarak tabble machine name*/
+        .machine-efficiency-table td:nth-child(2) {
+            width: 18% !important; /*jarak tabble machine name*/
             text-align: left !important;
         }
 
@@ -1092,15 +1082,32 @@
 }
 
 .connector-line {
-    stroke: rgba(255, 255, 255, 0.6);
-    stroke-width: 1.5;
-    stroke-dasharray: 4 2;
-    marker-end: url(#arrowhead);
+    display: none;
+}
+
+a.card-link .loss-legend-label,
+a.card-link .loss-legend-value,
+a.card-link .loss-summary-item span {
+    color: #cbd5e1 !important;
+}
+
+a.card-link .loss-legend-value {
+    color: #ffffff !important;
+    font-weight: bold;
 }
 
 a.card-link {
     text-decoration: none;
+    color: inherit;
 }
+
+    a.card-link:hover,
+    a.card-link:focus,
+    a.card-link:active,
+    a.card-link:visited {
+        text-decoration: none;
+        color: inherit;
+    }
 
     a.card-link:focus, a.card-link:active, a.card-link:visited {
         text-decoration: none;
@@ -1199,11 +1206,12 @@ a.card-link {
     }
 
 .legend-and-total {
+    flex: 1;
+    min-width: 0;
+    max-width: 160px; /* ← TAMBAH INI supaya legend tidak terlalu lebar */
     display: flex;
     flex-direction: column;
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.9);
-    gap: 7px;
+    gap: 6px;
 }
 
 .legend-row {
@@ -1214,8 +1222,14 @@ a.card-link {
 }
 
     .legend-row.bordered {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-        padding-bottom: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 8px;
+        padding: 5px 10px;
+        background: rgba(255, 255, 255, 0.04);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: flex-start;
     }
 
     .legend-row .legend-dot {
@@ -1238,7 +1252,8 @@ a.card-link {
     }
 
     .legend-row .legend-key {
-        min-width: 70px;
+        min-width: 0;
+        flex: 0 0 auto;
         color: rgba(255,255,255,0.85);
         font-size: 0.85rem;
         font-weight: normal;
@@ -1249,7 +1264,7 @@ a.card-link {
         font-weight: bold;
         color: #ffffff;
         font-size: 0.85rem;
-        margin-left: auto;
+        margin-left: 2px;
         text-align: right;
     }
 
@@ -1270,14 +1285,31 @@ a.card-link {
         letter-spacing: 0.5px;
     }
 
-#total-plan-display-cu,
-#total-plan-display-cs {
+    .legend-row.total-plan-row {
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 8px;
+        padding: 5px 10px;
+        background: rgba(255, 255, 255, 0.04);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+.total-plan-label-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#total-plan-display-cu {
     color: #fff !important;
 }
 
 .line-badge {
     display: inline-block;
-    margin-top: -55px;
+    margin-top: -20px;
     background-color: transparent;
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 6px;
@@ -1316,17 +1348,23 @@ a.card-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 52px;
-    height: 52px;
+    min-width: 42px;
     background-color: transparent;
-    border: 1px solid rgba(255,255,255,0.9);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 6px;
-    font-size: 1.1rem;
+    padding: 4px 14px;
+    font-size: 1.3rem;
     font-weight: bold;
     color: #fff;
     flex-shrink: 0;
-    align-self: center; /* ← sejajar tengah vertikal */
+}
+
+.loss-legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
 }
 
 tr.row-green, tr.row-yellow, tr.row-red {
@@ -1478,15 +1516,6 @@ tr.row-green, tr.row-yellow, tr.row-red {
     box-sizing: border-box;
 }
 
-<<<<<<< HEAD
-#assembly-achievement-card .achievement-container {
-    padding-bottom: 0 !important;
-}
-
-#assembly-achievement-card .achievement-chart-wrapper {
-    max-width: 100% !important;
-}
-
 .title-logo {
     height: 32px;
     width: auto;
@@ -1495,6 +1524,53 @@ tr.row-green, tr.row-yellow, tr.row-red {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
+}
+
+.loss-legend-label {
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    flex: 1;
+}
+
+.loss-legend-value {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-left: auto;
+    text-align: right;
+    min-width: 30px;
+}
+
+/* Semua teks di dalam map-card selalu hitam */
+.map-card div,
+.map-card span,
+.map-card b,
+.map-card strong,
+.map-card p,
+.map-card label {
+    color: #000000 !important;
+    text-shadow: none !important;
+}
+
+/* Label "Air Conditioner" di pojok kiri atas */
+.map-card > div[style] {
+    color: #000000 !important;
+    text-shadow: none !important;
+}
+
+/* Legend pojok kanan bawah */
+.map-card .legend-label {
+    color: #000000 !important;
+}
+
+/* Balloon titles dan details */
+.info-balloon,
+.info-balloon .balloon-title,
+.info-balloon .balloon-details,
+.info-balloon .balloon-details * {
+    color: #000000 !important;
+    text-shadow: none !important;
 }
 
 /* ===== LIGHT MODE ===== */
@@ -1630,16 +1706,13 @@ body.light-mode {
         color: #1a1a2e;
     }
 
-    body.light-mode #total-plan-display-cu,
-    body.light-mode #total-plan-display-cs {
+    body.light-mode #total-plan-display-cu {
         color: #1a1a2e !important;
     }
 
     /* Quality defect percent text */
     body.light-mode #quality-percent-cu,
-    body.light-mode #quality-percent-cs,
-    body.light-mode #defect-count-cu,
-    body.light-mode #defect-count-cs {
+    body.light-mode #defect-count-cu {
         color: #1a1a2e;
     }
 
@@ -1659,22 +1732,17 @@ body.light-mode {
 
     /* Legend peta */
     body.light-mode .legend-label {
-        color: #1a1a2e;
+        font-size: 0.9rem;
+        color: #e0e1dd;
+        font-weight: 700;
     }
 
-    /* Air conditioner label */
-    body.light-mode .map-card > div[style*="color:#fff"] {
-        color: #1a1a2e !important;
-        text-shadow: 0 1px 4px rgba(255,255,255,0.5);
-    }
+
 
     /* Loss time numbers */
     body.light-mode #cu-loss-time,
     body.light-mode #cu-load-time,
-    body.light-mode #cu-working-time,
-    body.light-mode #cs-loss-time,
-    body.light-mode #cs-load-time,
-    body.light-mode #cs-working-time {
+    body.light-mode #cu-working-time {
         color: #1a1a2e;
     }
 
@@ -1686,8 +1754,7 @@ body.light-mode {
     }
 
     /* Speed % */
-    body.light-mode #legend-achievement-cu,
-    body.light-mode #legend-achievement-cs {
+    body.light-mode #legend-achievement-cu {
         color: #1a1a2e !important;
     }
 
@@ -1705,15 +1772,11 @@ body.light-mode {
         color: #1a1a2e !important;
     }
 
-    /* Override semua inline style warna putih di Assembly Achievement */
-    body.light-mode #assembly-achievement-card [style*="color:#fff"],
-    body.light-mode #assembly-achievement-card [style*="color: #fff"],
-    body.light-mode #assembly-achievement-card [style*="color:rgba(255,255,255"],
-    body.light-mode #assembly-achievement-card [style*="color: rgba(255, 255, 255"] {
+    body.light-mode .spedo-wrapper .line-badge {
         color: #1a1a2e !important;
+        border-color: rgba(20, 60, 60, 0.7) !important;
     }
 
-    /* Loss time legend */
     body.light-mode .loss-legend-label {
         color: #1a1a2e !important;
     }
@@ -1722,15 +1785,134 @@ body.light-mode {
         color: #1a1a2e !important;
     }
 
+    body.light-mode a.card-link .loss-legend-label,
+    body.light-mode a.card-link .loss-legend-value,
+    body.light-mode a.card-link .loss-summary-item span {
+        color: #1a1a2e !important;
+    }
+
     body.light-mode .loss-summary-item {
-        color: #1a1a2e !important;
-        border-bottom-color: rgba(0,0,0,0.15) !important;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.2);
     }
 
-    /* Semua span di dalam loss-summary */
-    body.light-mode .loss-summary * {
+    body.light-mode .widget-title-left {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.15) !important;
+    }
+
+    body.light-mode .loss-summary-item:last-child {
+        border-bottom: none !important;
+    }
+
+    body.light-mode .legend-row.bordered {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.15) !important;
+    }
+
+    body.light-mode .quality-defect-container > div[style*="width: 1px"] {
+        background-color: rgba(0, 0, 0, 0.15) !important;
+    }
+
+    body.light-mode .quality-chart-wrapper {
+        border-right: 1px solid rgba(0, 0, 0, 0.x);
+    }
+
+    /* Legend loss time - light mode */
+    body.light-mode .loss-legend-label {
         color: #1a1a2e !important;
     }
-    
 
+    body.light-mode .loss-legend-value {
+        color: #1a1a2e !important;
+    }
+
+    /* Garis border-bottom legend loss time - light mode */
+    body.light-mode .loss-summary-item {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.2) !important;
+    }
+
+    body.light-mode [id="cu-load-time"],
+    body.light-mode [id="cu-loss-time"],
+    body.light-mode [id="cu-working-time"] {
+        color: #1a1a2e !important;
+    }
+
+    body.light-mode .loss-line-wrapper span[style*="color:#cbd5e1"],
+    body.light-mode .loss-line-wrapper span[style*="color: #cbd5e1"] {
+        color: #1a1a2e !important;
+    }
+
+    body.light-mode .loss-line-wrapper div[style*="border-bottom"] {
+        border-bottom-color: rgba(0, 0, 0, 0.2) !important;
+    }
+
+    /* Legend kanan assembly achievement - inline style override */
+    body.light-mode #assembly-achievement-card span[style*="color:rgba(255,255,255,0.8)"],
+    body.light-mode #assembly-achievement-card span[style*="color: rgba(255,255,255,0.8)"] {
+        color: #1a1a2e !important;
+    }
+
+    body.light-mode #assembly-achievement-card span[style*="color:#fff"],
+    body.light-mode #assembly-achievement-card span[style*="color: #fff"] {
+        color: #1a1a2e !important;
+    }
+
+    body.light-mode #assembly-achievement-card div[style*="border-bottom"] {
+        border-bottom-color: rgba(0, 0, 0, 0.2) !important;
+    }
+
+    /* Legend kiri juga */
+    body.light-mode #assembly-achievement-card span[style*="font-weight:bold"],
+    body.light-mode #assembly-achievement-card span[style*="font-weight: bold"] {
+        color: #1a1a2e !important;
+    }
+
+    /* Speed dot border warna tetap, tapi teks di sebelahnya hitam */
+    body.light-mode #legend-plan-cu,
+    body.light-mode #legend-actual-cu,
+    body.light-mode #legend-achievement-cu,
+    body.light-mode #total-plan-display-cu {
+        color: #1a1a2e !important;
+    }
+
+    /* Fix inline style putih di light mode - Assembly Achievement */
+    body.light-mode #assembly-achievement-card span {
+        color: #1a1a2e !important;
+    }
+
+    /* Fix Loss Time legend inline style */
+    body.light-mode #assembly-loss-time-card span {
+        color: #1a1a2e !important;
+    }
+
+    /* ══ FIX LIGHT MODE: semua teks legend Assembly Achievement ══ */
+    body.light-mode #assembly-achievement-card span[style] {
+        color: #1a1a2e !important;
+    }
+
+    body.light-mode #assembly-achievement-card div[style] > span {
+        color: #1a1a2e !important;
+    }
+
+.legend-text {
+    color: #ffffff;
+}
+
+body.light-mode .legend-text {
+    color: #1a1a2e !important;
+}
+
+/* Garis bawah legend loss time - light mode */
+body.light-mode .loss-line-wrapper div[style*="border-bottom:1px solid rgba(255,255,255,0.3)"],
+body.light-mode .loss-line-wrapper div[style*="border-bottom: 1px solid rgba(255,255,255,0.3)"] {
+    border-bottom-color: rgba(0,0,0,0.2) !important;
+}
+
+/* Default dark mode */
+.loss-line-wrapper > div:last-child > div {
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Light mode */
+body.light-mode .loss-line-wrapper > div:last-child > div {
+    border-bottom: 1px solid rgba(0,0,0,0.2) !important;
+}
 

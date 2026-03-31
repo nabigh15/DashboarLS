@@ -40,14 +40,14 @@
 
                 <!-- CARD 1: Denah Pabrik -->
                 <div class="map-card widget-card" style="padding: 0; overflow: hidden; position: relative;">
-                    <img src="~/assets/denah_pabrik.png" alt="Factory Floor Plan" />
+                    <img src="~/assets/denah_pabrik_ls.png" alt="Factory Floor Plan" />
 
                     <!-- Label Air Conditioner -->
-                    <div id="map-label" style="position:absolute;top:16px;left:20px;z-index:10;
-    font-family:'DIN Pro',Verdana,sans-serif;
-    font-size:0.95rem;font-weight:600;color:white;
-    text-shadow:0 1px 4px rgba(0,0,0,0.8);">
-                        Audio
+                    <div style="position:absolute;top:16px;left:20px;z-index:10;
+                        font-family:'DIN Pro',Verdana,sans-serif;
+                        font-size:0.95rem;font-weight:700;color:#000000 !important;
+                        text-shadow:none;">
+                        laundry System
                     </div>
 
                     <!-- Legend pojok kanan bawah -->
@@ -67,92 +67,11 @@
                     </div>
 
                     <svg id="line-overlay">
-                        <defs>
-                            <marker id="arrowhead" markerWidth="10" markerHeight="7"
-                                    refX="0" refY="3.5" orient="auto">
-                                <polygon points="0 0, 10 3.5, 0 7" fill="rgba(255, 255, 255, 0.6)" />
-                            </marker>
-                        </defs>
+                        <defs></defs>
                     </svg>
 
-                    <div class="info-balloon" id="outdoor-unit-marker">
-                        <span class="balloon-title">Outdoor Unit Assembly</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="indoor-unit-marker">
-                        <span class="balloon-title">Indoor Unit Assembly</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon tacked-from-top" id="machine-300t-new">
-                        <span class="balloon-title">300TN</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-300t">
-                        <span class="balloon-title">300T</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-200t">
-                        <span class="balloon-title">200T</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-400t">
-                        <span class="balloon-title">400T</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-110t-amada">
-                        <span class="balloon-title">110T Amada</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-110t-komatsu">
-                        <span class="balloon-title">110T Komatsu</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-sf-250">
-                        <span class="balloon-title">SF 250</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-fix-80">
-                        <span class="balloon-title">FIX 80</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-fix-12">
-                        <span class="balloon-title">FIX 12</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-fix-36">
-                        <span class="balloon-title">FIX 36</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-kyoshin-ori">
-                        <span class="balloon-title">Kyoshin</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-kyoshin">
-                        <span class="balloon-title">6.35</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-li-chin">
-                        <span class="balloon-title">Li-chin</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-14-row">
-                        <span class="balloon-title">14 Row</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="machine-7-row">
-                        <span class="balloon-title">7 Row</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="oven">
-                        <span class="balloon-title">Oven</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="evap">
-                        <span class="balloon-title">Evap</span>
-                        <div class="balloon-details"></div>
-                    </div>
-                    <div class="info-balloon" id="cond">
-                        <span class="balloon-title">Cond</span>
+                    <div class="info-balloon" id="Final">
+                        <span class="balloon-title">Final</span>
                         <div class="balloon-details"></div>
                     </div>
                 </div>
@@ -190,55 +109,53 @@
                             <span>Assembly Achievement</span>
                         </div>
                         <div class="achievement-container achievement-vertical">
-
                             <!-- KOTAK CU -->
                             <div class="achievement-chart-wrapper" style="max-width:100% !important;">
-                                <div style="display:flex; flex-direction:row; align-items:center; gap:8px; width:100%; height:100%; padding:0 16px; box-sizing:border-box;">
+                                <div style="display:flex; flex-direction:row; align-items:center; gap:0px; width:100%; height:100%;">
 
                                     <!-- LEGEND KIRI -->
                                     <div style="flex-shrink:0; display:flex; flex-direction:column; justify-content:center; gap:0; min-width:150px;">
                                         <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.2);">
                                             <span style="width:16px; height:16px; border-radius:50%; border:3px solid #22C55E; display:inline-block; flex-shrink:0; box-sizing:border-box;"></span>
-                                            <span style="color:rgba(255,255,255,0.8); font-size:1rem; flex:1;">Plan</span>
-                                            <span id="legend-plan-cu" style="color:#fff; font-weight:bold; font-size:1.1rem;">0</span>
+                                            <span class="legend-text" style="font-size:1rem; flex:1;">Plan</span>
+                                            <span id="legend-plan-cu" class="legend-text" style="font-weight:bold; font-size:1.1rem;">0</span>
                                         </div>
-                                        <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.2);">
+                                        <div style="display:flex; align-items:center; gap:10px; padding:10px 0;">
                                             <span style="width:16px; height:16px; border-radius:50%; border:3px solid #A855F7; display:inline-block; flex-shrink:0; box-sizing:border-box;"></span>
-                                            <span style="color:rgba(255,255,255,0.8); font-size:1rem; flex:1;">Actual</span>
-                                            <span id="legend-actual-cu" style="color:#fff; font-weight:bold; font-size:1.1rem;">0</span>
+                                            <span class="legend-text" style="font-size:1rem; flex:1;">Actual</span>
+                                            <span id="legend-actual-cu" class="legend-text" style="font-weight:bold; font-size:1.1rem;">0</span>
                                         </div>
                                     </div>
 
                                     <!-- SPEEDOMETER TENGAH -->
-                                    <div style="flex:1; min-width:0; max-width:300px; margin:0 auto; height:100%; display:flex; flex-direction:column; align-items:center;">
-                                        <div style="width:100%; flex:1; min-height:0; position:relative; overflow:hidden;">
+                                    <div class="spedo-wrapper" style="flex:1; min-width:0; height:100%; display:flex; flex-direction:column; align-items:center;">
+                                        <div class="chart-container" style="width:100%; flex:1; min-height:0; max-width:none; margin-right:0; position:relative; overflow:hidden;">
                                             <canvas id="chartCU" style="position:absolute; left:0; top:0; width:100% !important; height:100% !important;"></canvas>
                                             <div class="chart-text-center">
                                                 <div class="chart-label"></div>
                                                 <div id="chart-values-cu" class="chart-value"></div>
                                             </div>
-                                            <div id="chart-end-text-cu" class="chart-text-end" style="opacity:0;"></div>
+                                            <div class="chart-text-start"></div>
+                                            <div id="chart-end-text-cu" class="chart-text-end" style="opacity:0;">100</div>
                                         </div>
-                                        <div class="line-badge">CU</div>
                                     </div>
 
                                     <!-- LEGEND KANAN -->
-                                    <div style="flex-shrink:0; display:flex; flex-direction:column; justify-content:center; gap:0; min-width:180px;">
+                                    <div style="flex-shrink:0; display:flex; flex-direction:column; justify-content:center; gap:0; min-width:150px;">
                                         <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.2);">
                                             <span id="speed-dot-cu" style="width:16px; height:16px; border-radius:50%; border:3px solid #F59E0B; display:inline-block; flex-shrink:0; box-sizing:border-box;"></span>
-                                            <span style="color:rgba(255,255,255,0.8); font-size:1rem; flex:1;">Speed</span>
-                                            <span style="color:#fff; font-weight:bold; font-size:1.1rem;"><span id="legend-achievement-cu">0</span>%</span>
+                                            <span class="legend-text" style="font-size:1rem; flex:1;">Speed</span>
+                                            <span class="legend-text" style="font-weight:bold; font-size:1.1rem;"><span id="legend-achievement-cu">0</span>%</span>
                                         </div>
-                                        <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.2);">
+                                        <div style="display:flex; align-items:center; gap:10px; padding:10px 0;">
                                             <span style="width:16px; height:16px; border-radius:50%; border:3px solid #F59E0B; display:inline-block; flex-shrink:0; box-sizing:border-box;"></span>
-                                            <span style="color:rgba(255,255,255,0.8); font-size:1rem; flex:1;">Total Plan</span>
-                                            <span id="total-plan-display-cu" style="color:#fff; font-weight:bold; font-size:1.5rem;">2.370</span>
+                                            <span class="legend-text" style="font-size:1rem; flex:1;">Total Plan</span>
+                                            <span id="total-plan-display-cu" class="legend-text" style="font-weight:bold; font-size:1.5rem;">0</span>
                                         </div>
                                     </div>
 
                                 </div>
                             </div>
-                            
                         </div>
                     </div>
                 </a>
@@ -252,7 +169,7 @@
                             <!-- CU -->
                             <div class="quality-chart-wrapper">
                                 <div style="display:flex; flex-direction:row; align-items:flex-start; gap:8px; margin-bottom:6px;">
-                                    <b class="quality-line-badge">CU</b>
+                                    <b class="quality-line-badge">Final</b>
 
                                 </div>
                                 <div id="defect-bar-cu" class="defect-bar-container"></div>
@@ -261,6 +178,7 @@
                                     (<span id="defect-count-cu">0</span> defects)
                                 </span>
                             </div>
+                            
                         </div>
                     </div>
                 </a>
@@ -274,9 +192,9 @@
                             <div class="loss-line-wrapper">
                                 <!-- Baris atas: badge kiri + timeline kanan -->
                                 <div style="display:flex; flex-direction:row; align-items:center; gap:10px; flex:1 1 0; min-height:0;">
-                                    <b class="loss-line-badge">CU</b>
+                                    <b class="loss-line-badge">Final</b>
                                     <div class="timeline-container">
-                                        <div class="timeline-track-wrapper">
+                                        <div class="timeline-track-wrapper" style="min-height: 120px !important;">
                                             <div id="timeline-track-cu" class="timeline-track">
                                                 <div id="timeline-progress-cu" class="timeline-progress"></div>
                                             </div>
@@ -285,22 +203,25 @@
                                         <div class="timeline-hours"></div>
                                     </div>
                                 </div>
+
                                 <!-- Baris bawah: legend -->
-                                <div class="loss-summary">
-                                    <div class="loss-summary-item">
-                                        <span class="loss-legend-dot" style="background:#4F86F3;"></span>
-                                        <span class="loss-legend-label">Load Time</span>
-                                        <span id="cu-load-time" class="loss-legend-value">0</span>
+                                <div style="display:flex; flex-direction:row; justify-content:space-between; align-items:center; padding:0;">
+                                    <!-- KIRI -->
+                                    <div style="display:inline-flex; align-items:center; gap:6px; padding-left:8px; padding-bottom:3px;">
+                                        <span style="width:12px; height:12px; border-radius:2px; background:#4F86F3; display:inline-block; flex-shrink:0;"></span>
+                                        <span class="legend-text" style="font-size:0.85rem;">Load Time</span>
+                                        <span id="cu-load-time" class="legend-text" style="font-weight:bold; font-size:0.85rem; margin-left:2px;">0</span>
                                     </div>
-                                    <div class="loss-summary-item">
-                                        <span class="loss-legend-dot" style="background:#d90429;"></span>
-                                        <span class="loss-legend-label">Loss Time</span>
-                                        <span id="cu-loss-time" class="loss-legend-value">0</span>
+                                    <!-- TENGAH -->
+                                    <div style="display:inline-flex; align-items:center; gap:6px; padding-bottom:3px;">
+                                        <span style="width:12px; height:12px; border-radius:2px; background:#d90429; display:inline-block; flex-shrink:0;"></span>
+                                        <span class="legend-text" style="font-size:0.85rem;">Loss Time</span>
+                                        <span id="cu-loss-time" class="legend-text" style="font-weight:bold; font-size:0.85rem; margin-left:2px;">0</span>
                                     </div>
-                                    <div class="loss-summary-item">
-                                        <span class="loss-legend-dot" style="visibility:hidden;"></span>
-                                        <span class="loss-legend-label">Working Time</span>
-                                        <span id="cu-working-time" class="loss-legend-value">0</span>
+                                    <!-- KANAN -->
+                                    <div style="display:inline-flex; align-items:center; gap:6px; padding-right:8px; padding-bottom:3px;">
+                                        <span class="legend-text" style="font-size:0.85rem;">Working Time</span>
+                                        <span id="cu-working-time" class="legend-text" style="font-weight:bold; font-size:0.85rem; margin-left:2px;">0</span>
                                     </div>
                                 </div>
                             </div>
@@ -311,527 +232,445 @@
             </div> <!-- PENUTUP right-column -->
         </main>
         <footer style="flex: 0 0 auto; text-align: center; padding: 0px 0 25px 0; font-size: 0.9rem; color:#cbd5e1;">
-            ©2026 - Panasonic Manufacturing Indonesia (PMI) - Audio BU
+            ©2026 - Panasonic Manufacturing Indonesia (PMI) - LS BU
         </footer>
     </div>
 
     <script src="~/lib/chartjs/chart.umd.min.js"></script>
     <script type="text/javascript">
-        let chartCU, lossChartCU;
-        let lastDataCU = { actual: 0, plan: 0 };
-        const colorPalette = [
-            'rgba(255, 99, 132, 0.7)',
-            'rgba(54, 162, 235, 0.7)',
-            'rgba(255, 206, 86, 0.7)',
-            'rgba(75, 192, 192, 0.7)',
-            'rgba(153, 102, 255, 0.7)',
-            'rgba(255, 159, 64, 0.7)',
-            'rgba(255, 99, 255, 0.7)',
-            'rgba(99, 255, 132, 0.7)',
-            'rgba(132, 99, 255, 0.7)',
-            'rgba(235, 162, 54, 0.7)'
-        ];
+                let chartCU, lossChartCU;
+                let lastDataCU = { actual: 0, plan: 0 };
+                const colorPalette = [
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(255, 206, 86, 0.7)',
+                    'rgba(75, 192, 192, 0.7)',
+                    'rgba(153, 102, 255, 0.7)',
+                    'rgba(255, 159, 64, 0.7)',
+                    'rgba(255, 99, 255, 0.7)',
+                    'rgba(99, 255, 132, 0.7)',
+                    'rgba(132, 99, 255, 0.7)',
+                    'rgba(235, 162, 54, 0.7)'
+                ];
 
-        const alertDetails = new Map();
+                const alertDetails = new Map();
 
-        function scrollToTarget(elementId) {
-            const targetElement = document.getElementById(elementId);
-            const scrollContainer = document.querySelector('.machine-efficiency-table');
-            if (targetElement && scrollContainer) {
-                const targetPosition = targetElement.offsetTop;
-                const containerHeight = scrollContainer.clientHeight;
-                const targetHeight = targetElement.clientHeight;
-                const scrollToPosition = targetPosition - (containerHeight / 2) + (targetHeight / 2);
-                scrollContainer.scrollTo({ top: scrollToPosition, behavior: 'smooth' });
-                targetElement.classList.add('highlight');
-                setTimeout(() => targetElement.classList.remove('highlight'), 2500);
-            }
-        }
-
-        function highlightTarget(elementId) {
-            const targetElement = document.getElementById(elementId);
-            if (targetElement) {
-                targetElement.classList.add('highlight');
-                setTimeout(() => targetElement.classList.remove('highlight'), 2500);
-            }
-        }
-
-        function drawConnectorLines() {
-            const container = document.querySelector('.map-card');
-            const svg = document.getElementById('line-overlay');
-            svg.innerHTML = svg.querySelector('defs').outerHTML;
-
-            const machineCoordinates = {
-                'outdoor-unit-marker': { x: 23, y: 37 },
-                'indoor-unit-marker': { x: 11, y: 53 },
-                'machine-300t-new': { x: 90, y: 71 },
-                'machine-300t': { x: 90, y: 51 },
-                'machine-200t': { x: 90, y: 43 },
-                'machine-400t': { x: 90, y: 62 },
-                'machine-110t-amada': { x: 72, y: 28 },
-                'machine-110t-komatsu': { x: 88, y: 36 },
-                'machine-sf-250': { x: 66, y: 12 },
-                'machine-fix-80': { x: 60, y: 12 },
-                'machine-fix-12': { x: 54, y: 12 },
-                'machine-fix-36': { x: 48, y: 12 },
-                'machine-kyoshin-ori': { x: 48, y: 30 },
-                'machine-kyoshin': { x: 59, y: 30 },
-                'machine-li-chin': { x: 54, y: 30 },
-                'machine-14-row': { x: 83, y: 14 },
-                'machine-7-row': { x: 86, y: 26 },
-                'oven': { x: 60, y: 45 },
-                'evap': { x: 54, y: 65 },
-                'cond': { x: 76, y: 70 }
-            };
-
-                const arrowTargets = {
-            'outdoor-unit-marker':   { x: 23, y: 37 },
-            'indoor-unit-marker':    { x: 11, y: 53 },
-            'machine-300t-new':      { x: 88, y: 73 },
-            'machine-300t':          { x: 86, y: 53 },
-            'machine-200t':          { x: 85, y: 45 },
-            'machine-400t':          { x: 88, y: 64 },
-            'machine-110t-amada':    { x: 79, y: 33 },
-            'machine-110t-komatsu':  { x: 88, y: 36 },
-            'machine-sf-250':        { x: 69, y: 20 },
-            'machine-fix-80':        { x: 63, y: 20 },
-            'machine-fix-12':        { x: 57, y: 20 },
-            'machine-fix-36':        { x: 52, y: 20 },
-            'machine-kyoshin-ori':   { x: 52, y: 36 },
-            'machine-kyoshin':       { x: 63, y: 36 },
-            'machine-li-chin':       { x: 58, y: 36 },
-            'machine-14-row':        { x: 83, y: 20 },
-            'machine-7-row':         { x: 86, y: 26 },
-            'oven':                  { x: 70, y: 47 },
-            'evap':                  { x: 63, y: 67 },
-            'cond':                  { x: 75, y: 72 }
-        };
-
-            const img = container.querySelector('img');
-            const containerWidth = img ? img.offsetWidth : container.offsetWidth;
-            const containerHeight = img ? img.offsetHeight : container.offsetHeight;
-
-            const balloons = container.querySelectorAll('.info-balloon');
-            balloons.forEach(balloon => {
-                const id = balloon.id;
-                const coords = machineCoordinates[id];
-                if (coords) {
-                    balloon.style.left = `${coords.x}%`;
-                    balloon.style.top = `${coords.y}%`;
+                function scrollToTarget(elementId) {
+                    const targetElement = document.getElementById(elementId);
+                    const scrollContainer = document.querySelector('.machine-efficiency-table');
+                    if (targetElement && scrollContainer) {
+                        const targetPosition = targetElement.offsetTop;
+                        const containerHeight = scrollContainer.clientHeight;
+                        const targetHeight = targetElement.clientHeight;
+                        const scrollToPosition = targetPosition - (containerHeight / 2) + (targetHeight / 2);
+                        scrollContainer.scrollTo({ top: scrollToPosition, behavior: 'smooth' });
+                        targetElement.classList.add('highlight');
+                        setTimeout(() => targetElement.classList.remove('highlight'), 2500);
+                    }
                 }
-            });
 
-            for (const balloonId in machineCoordinates) {
-                const balloon = document.getElementById(balloonId);
-                if (balloon) {
-                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                    // SESUDAH - pakai getBoundingClientRect untuk akurasi
-const containerRect = container.getBoundingClientRect();
-const balloonRect = balloon.getBoundingClientRect();
-const startX = balloonRect.left - containerRect.left + balloonRect.width / 2;
-        const startY = balloonRect.top - containerRect.top + balloonRect.height / 2;
+                function highlightTarget(elementId) {
+                    const targetElement = document.getElementById(elementId);
+                    if (targetElement) {
+                        targetElement.classList.add('highlight');
+                        setTimeout(() => targetElement.classList.remove('highlight'), 2500);
+                    }
+                }
+
+                function drawConnectorLines() {
+                    const container = document.querySelector('.map-card');
+                    const svg = document.getElementById('line-overlay');
+                    svg.innerHTML = svg.querySelector('defs').outerHTML;
+
+                    const machineCoordinates = {
+                        'Final': { x: 54, y: 65 }
+                    };
+
+                    const arrowTargets = {
+                        'Final':   { x: 20, y: 30 }
+                    };
+
+                    const img = container.querySelector('img');
+                    const containerWidth = img ? img.offsetWidth : container.offsetWidth;
+                    const containerHeight = img ? img.offsetHeight : container.offsetHeight;
+
+                    const balloons = container.querySelectorAll('.info-balloon');
+                    balloons.forEach(balloon => {
+                        const id = balloon.id;
+                        const coords = machineCoordinates[id];
+                        if (coords) {
+                            balloon.style.left = `${coords.x}%`;
+                            balloon.style.top = `${coords.y}%`;
+                        }
+                    });
+
+                    for (const balloonId in machineCoordinates) {
+                        const balloon = document.getElementById(balloonId);
+                        if (balloon) {
+                            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                            const containerRect = container.getBoundingClientRect();
+                            const balloonRect = balloon.getBoundingClientRect();
+                            const startX = balloonRect.left - containerRect.left + balloonRect.width / 2;
+                            const startY = balloonRect.top - containerRect.top + balloonRect.height / 2;
                             const target = arrowTargets[balloonId] || machineCoordinates[balloonId];
-        const endX = (target.x / 100) * containerWidth;
-        const endY = (target.y / 100) * containerHeight;
-                    line.setAttribute('x1', startX);
-                    line.setAttribute('y1', startY);
-                    line.setAttribute('x2', endX);
-                    line.setAttribute('y2', endY);
-                    line.setAttribute('class', 'connector-line');
-                    svg.appendChild(line);
+                            const endX = (target.x / 100) * containerWidth;
+                            const endY = (target.y / 100) * containerHeight;
+                            line.setAttribute('x1', startX);
+                            line.setAttribute('y1', startY);
+                            line.setAttribute('x2', endX);
+                            line.setAttribute('y2', endY);
+                            line.setAttribute('class', 'connector-line');
+                            svg.appendChild(line);
+                        }
+                    }
                 }
-            }
-        }
 
-        function drawSolidArc(ctx, centerX, centerY, radius, percentage, color, lineWidth) {
-            const startAngle = Math.PI * 0.75;
-            const endAngle = Math.PI * 2.25;
-            const totalAngle = endAngle - startAngle;
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, radius, startAngle, endAngle, false);
-            ctx.strokeStyle = 'rgba(150, 150, 150, 0.3)';
-            ctx.lineWidth = lineWidth;
-            ctx.stroke();
-            if (percentage > 0) {
-                const progressAngle = startAngle + (totalAngle * Math.min(percentage, 100) / 100);
-                ctx.beginPath();
-                ctx.arc(centerX, centerY, radius, startAngle, progressAngle, false);
-                ctx.strokeStyle = color;
-                ctx.lineWidth = lineWidth;
-                ctx.stroke();
-            }
-        }
+                function drawSolidArc(ctx, centerX, centerY, radius, percentage, color, lineWidth) {
+                    const startAngle = Math.PI * 0.75;
+                    const endAngle = Math.PI * 2.25;
+                    const totalAngle = endAngle - startAngle;
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, radius, startAngle, endAngle, false);
+                    ctx.strokeStyle = 'rgba(150, 150, 150, 0.3)';
+                    ctx.lineWidth = lineWidth;
+                    ctx.stroke();
+                    if (percentage > 0) {
+                        const progressAngle = startAngle + (totalAngle * Math.min(percentage, 100) / 100);
+                        ctx.beginPath();
+                        ctx.arc(centerX, centerY, radius, startAngle, progressAngle, false);
+                        ctx.strokeStyle = color;
+                        ctx.lineWidth = lineWidth;
+                        ctx.stroke();
+                    }
+                }
 
-        function getSpeedColor(percentage) {
-            if (percentage >= 85) return '#28a745';
-            else if (percentage >= 80) return '#ffc107';
-            else return '#d90429';
-        }
+                function getSpeedColor(percentage) {
+                    if (percentage >= 85) return '#28a745';
+                    else if (percentage >= 80) return '#ffc107';
+                    else return '#d90429';
+                }
 
-        function createOrUpdateChart(canvasId, chartInstance, actual, dailyPlan, totalPlan) {
-            const maxDaily = totalPlan || ((canvasId === 'chartCU') ? 2370 : 2115);
-            const percentage = dailyPlan > 0 ? (actual / dailyPlan) * 100 : 0;
-            const cappedNeedlePercentage = Math.min(percentage, 120);
-            const actualBarPercentage = (actual / maxDaily) * 100;
-            const planBarPercentage = (dailyPlan / maxDaily) * 100;
-            const cappedActualBar = Math.min(actualBarPercentage, 120);
-            const cappedPlanBar = Math.min(planBarPercentage, 120);
+                        function createOrUpdateChart(canvasId, chartInstance, actual, displayPlan, maxPlan) {
+                            const isLightMode = document.body.classList.contains('light-mode');
+                            const ref = maxPlan > 0 ? maxPlan : displayPlan;
+                            const pct = displayPlan > 0 ? (actual / displayPlan) * 100 : 0;
+                            const cNeedle = Math.min(pct, 120);
+                            const cActual = ref > 0 ? Math.min((actual / ref) * 100, 120) : 0;
+                            const cPlan = ref > 0 ? Math.min((displayPlan / ref) * 100, 120) : 0;
 
-            if (chartInstance) { chartInstance.destroy(); }
+                            if (chartInstance) chartInstance.destroy();
 
-            const canvas = document.getElementById(canvasId);
-            const ctx = canvas.getContext('2d');
-            const wrapper = canvas.closest('.chart-container');
-            const w = wrapper ? wrapper.offsetWidth : 280;
-            const h = wrapper ? wrapper.offsetHeight : 200;
+                            const canvas = document.getElementById(canvasId);
+                            const wrapper = canvas.closest('.chart-container');
+                            const w = wrapper ? wrapper.offsetWidth : 260;
+                            const h = wrapper ? wrapper.offsetHeight : 260;
 
-            // Melebar ke samping: pakai lebar penuh container
-        canvas.width = 260;
-        canvas.height = 190;
+                            if (w < 10 || h < 10) return null;
 
-        const scale = 1;
-        const centerX = canvas.width / 2;
-        const centerY = canvas.height - 90;
-        const radiusOuter = 72;
-        const radiusMiddle = 57;
-        const radiusInner = 42;
-        const lineWidth = 8;
+                            canvas.width = w; canvas.height = h;
+                            const ctx = canvas.getContext('2d');
 
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            // ── Gauge mengisi penuh area canvas ──
+                            // Gunakan dimensi terkecil dengan margin tipis (6%) agar arc tidak terpotong
+                            const safe = Math.min(w, h) * 0.94;
+                            const rO = safe * 0.42;    // radius outer
+                            const rM = safe * 0.33;    // radius middle
+                            const rI = safe * 0.24;    // radius inner
+                            const lw = safe * 0.046;   // line width arc
+                            const sc = safe / 190;     // scale umum untuk tick/needle/font
 
-            let backlightColor;
-            let backlightIntensity;
-            if (percentage < 80) {
-                backlightColor = 'rgba(217, 4, 41, ';
-                backlightIntensity = 0.5;
-            } else if (percentage < 85) {
-                backlightColor = 'rgba(255, 193, 7, ';
-                backlightIntensity = 0.4;
-            } else {
-                backlightColor = 'rgba(40, 167, 69, ';
-                backlightIntensity = 0.35;
-            }
+                            // Posisi center: gauge arc 135°–45° membutuhkan lebih banyak ruang di bawah
+                            // centerY di 50% agar gauge benar-benar center dan tidak ada ruang kosong
+                            const cx = w * 0.50;
+                            const cy = h * 0.55;
 
-            const backlightRadius = radiusOuter - 60;
-            const startAngle = Math.PI * 0.75;
-            const endAngle = Math.PI * 2.25;
-            const gradient = ctx.createRadialGradient(centerX, centerY, backlightRadius - 10, centerX, centerY, backlightRadius + 10);
-            gradient.addColorStop(0, backlightColor + '0)');
-            gradient.addColorStop(0.5, backlightColor + backlightIntensity + ')');
-            gradient.addColorStop(1, backlightColor + '0)');
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, backlightRadius, startAngle, endAngle, false);
-            ctx.strokeStyle = gradient;
-            ctx.lineWidth = 20;
-            ctx.stroke();
+                            ctx.clearRect(0, 0, w, h);
 
-        drawSolidArc(ctx, centerX, centerY, radiusOuter, 100, '#F59E0B', lineWidth * 1.5);
-        drawSolidArc(ctx, centerX, centerY, radiusMiddle, cappedActualBar, '#22C55E', lineWidth * 1.5);
-        drawSolidArc(ctx, centerX, centerY, radiusInner, cappedPlanBar, '#A855F7', lineWidth * 1.5);
+                            // Backlight
+                            let bc, bi;
+                            if (pct < 80) { bc = 'rgba(217,4,41,'; bi = 0.5; }
+                            else if (pct < 85) { bc = 'rgba(255,193,7,'; bi = 0.4; }
+                            else { bc = 'rgba(40,167,69,'; bi = 0.35; }
+                            const blR = Math.max(rO * 0.28, 10);
+                            const sa = Math.PI * 0.75, ea = Math.PI * 2.25;
+                            const gl = ctx.createRadialGradient(cx, cy, blR - 12, cx, cy, blR + 12);
+                            gl.addColorStop(0, bc + '0)'); gl.addColorStop(0.5, bc + bi + ')'); gl.addColorStop(1, bc + '0)');
+                            ctx.beginPath(); ctx.arc(cx, cy, blR, sa, ea, false); ctx.strokeStyle = gl; ctx.lineWidth = 22 * sc; ctx.stroke();
 
-            drawTickMarks(ctx, centerX, centerY, radiusOuter, scale);
-            drawNumbers(ctx, centerX, centerY, radiusOuter, scale);
-            drawNeedle(ctx, centerX, centerY, radiusOuter * 0.30, cappedNeedlePercentage, scale);
+                            // Arcs
+                            drawSolidArc(ctx, cx, cy, rO, 100, '#F59E0B', lw * 1.5);
+                            drawSolidArc(ctx, cx, cy, rM, cPlan, '#22C55E', lw * 1.5);
+                            drawSolidArc(ctx, cx, cy, rI, cActual, '#A855F7', lw * 1.5);
 
-            // Titik tengah besar
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, 10 * scale, 0, 2 * Math.PI);
-            ctx.fillStyle = '#fff';
-            ctx.fill();
-            ctx.strokeStyle = '#363B5E';
-            ctx.lineWidth = 3;
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, 4 * scale, 0, 2 * Math.PI);
-            ctx.fillStyle = '#363B5E';
-            ctx.fill();
+                            // Tick marks
+                            for (let i = 0; i < 11; i++) {
+                                const a = sa + (ea - sa) * (i / 10), maj = i % 2 === 0;
+                                const rIn = rO - 43 * sc, rOut = rO - (maj ? 39 : 41) * sc;
+                                ctx.beginPath(); ctx.moveTo(cx + rIn * Math.cos(a), cy + rIn * Math.sin(a)); ctx.lineTo(cx + rOut * Math.cos(a), cy + rOut * Math.sin(a));
+                                ctx.strokeStyle = isLightMode ? 'rgba(20,20,40,0.9)' : 'rgba(255,255,255,0.9)'; ctx.lineWidth = maj ? 2 * sc : 1.5 * sc; ctx.stroke();
+                            }
 
-            const lineId = canvasId === 'chartCU' ? 'cu' : 'cs';
-            document.getElementById(`legend-actual-${lineId}`).textContent = actual;
-            document.getElementById(`legend-plan-${lineId}`).textContent = dailyPlan;
-            const achievementPct = dailyPlan > 0 ? ((actual / dailyPlan) * 100).toFixed(0) : 0;
-            document.getElementById(`legend-achievement-${lineId}`).textContent = achievementPct;
+                            // Numbers
+                            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                            [0, 20, 40, 60, 80, 100, 120].forEach(n => {
+                                const a = sa + (ea - sa) * (n / 120), tr = rO - 52 * sc;
+                                const x = cx + tr * Math.cos(a), y = cy + tr * Math.sin(a);
+                                const gn = ctx.createRadialGradient(x, y, 0, x, y, 15 * sc);
+                                gn.addColorStop(0, 'rgba(100,150,255,0.4)'); gn.addColorStop(0.5, 'rgba(100,150,255,0.2)'); gn.addColorStop(1, 'rgba(100,150,255,0)');
+                                ctx.fillStyle = gn; ctx.fillRect(x - 15 * sc, y - 15 * sc, 30 * sc, 30 * sc);
+                                ctx.fillStyle = isLightMode ? 'rgba(10,10,30,1)' : 'rgba(255,255,255,1)'; ctx.font = `bold ${Math.max(8, Math.round(9 * sc))}px Arial`; ctx.fillText(n, x, y);
+                            });
 
-            const speedDot = document.getElementById(`speed-dot-${lineId}`);
-            if (speedDot) {
-                const pct = parseFloat(achievementPct);
-                if (pct >= 85) speedDot.style.borderColor = '#22C55E';
-                else if (pct >= 80) speedDot.style.borderColor = '#F59E0B';
-                else speedDot.style.borderColor = '#d90429';
-            }
+                            // Needle
+                            const nl = rO * 0.52, na = sa + (ea - sa) * (Math.min(cNeedle, 120) / 120);
+                            const nx = cx + nl * Math.cos(na), ny = cy + nl * Math.sin(na);
+                            ctx.beginPath(); ctx.moveTo(cx + 2, cy + 2); ctx.lineTo(nx + 2, ny + 2); ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 6 * sc; ctx.stroke();
+                            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(nx, ny); ctx.strokeStyle = isLightMode ? 'rgba(10,10,30,1)' : 'rgba(255,255,255,1)'; ctx.lineWidth = 3 * sc; ctx.lineCap = 'round'; ctx.stroke();
 
-            document.getElementById(`total-plan-display-${lineId}`).textContent = maxDaily.toLocaleString('id-ID');
-            document.getElementById(`chart-end-text-${lineId}`).textContent = "";
+                            // Center dot
+                            ctx.beginPath(); ctx.arc(cx, cy, 10 * sc, 0, 2 * Math.PI); ctx.fillStyle = isLightMode ? '#0a0a1e' : '#ffffff'; ctx.fill();
+                            ctx.strokeStyle = isLightMode ? '#b2dcd7' : '#363B5E'; ctx.lineWidth = 3 * sc; ctx.stroke();
+                            ctx.beginPath(); ctx.arc(cx, cy, 4 * sc, 0, 2 * Math.PI); ctx.fillStyle = '#363B5E'; ctx.fill();
 
-            return null;
-        }
+                            // Update HTML legend (posisi & ukuran diatur oleh CSS container query)
+                            const lid = canvasId === 'chartCU' ? 'cu' : 'cs';
+                            document.getElementById(`legend-actual-${lid}`).textContent = actual.toLocaleString('id-ID');
+                            document.getElementById(`legend-plan-${lid}`).textContent = displayPlan.toLocaleString('id-ID');
+                            const achPct = displayPlan > 0 ? ((actual / displayPlan) * 100).toFixed(0) : 0;
+                            document.getElementById(`legend-achievement-${lid}`).textContent = achPct;
+                            //document.getElementById(`total-plan-display-${lid}`).textContent = maxDaily.toLocaleString('id-ID');
+                            const sd = document.getElementById(`speed-dot-${lid}`);
+                            if (sd) { const c = parseFloat(achPct) >= 85 ? '#22C55E' : parseFloat(achPct) >= 80 ? '#F59E0B' : '#d90429'; sd.style.background = 'transparent'; sd.style.borderColor = c; }
+                            // ── Badge label (CU / CS) digambar di canvas ──
+                            // Posisi: di bawah titik tengah gauge, di area "flat" bawah arc
+                            const label = canvasId === 'chartCU' ? 'Final' : 'CS';
+                            const badgeFontSize = Math.max(11, Math.round(sc * 16));  // ukuran font badge
+                            const badgeW = badgeFontSize * 2.8;                    // lebar kotak badge
+                            const badgeH = badgeFontSize * 1.6;                    // tinggi kotak badge
+                            const badgeX = cx - badgeW / 2;
+                            const badgeY = cy + rO * 0.55;                         // posisi vertikal (naikkan = kurangi 0.28)
 
-        function drawTickMarks(ctx, centerX, centerY, radius, scale = 1) {
-            const startAngle = Math.PI * 0.75;
-            const endAngle = Math.PI * 2.25;
-            const totalTicks = 11;
-            for (let i = 0; i < totalTicks; i++) {
-                const angle = startAngle + (endAngle - startAngle) * (i / (totalTicks - 1));
-                const isMainTick = i % 2 === 0;
-                const innerRadius = radius - (43 * scale);
-                const outerRadius = radius - (isMainTick ? 39 * scale : 41 * scale);
-                const x1 = centerX + innerRadius * Math.cos(angle);
-                const y1 = centerY + innerRadius * Math.sin(angle);
-                const x2 = centerX + outerRadius * Math.cos(angle);
-                const y2 = centerY + outerRadius * Math.sin(angle);
-                ctx.beginPath();
-                ctx.moveTo(x1, y1);
-                ctx.lineTo(x2, y2);
-                ctx.strokeStyle = document.body.classList.contains('light-mode') ? '#1a1a2e' : '#fff';
-                ctx.lineWidth = isMainTick ? 2 : 1.5;
-                ctx.stroke();
-            }
-        }
+                            // Kotak background badge
+                            ctx.save();
+                            ctx.beginPath();
+                            const r = 5; // border-radius sudut kotak
+                            ctx.moveTo(badgeX + r, badgeY);
+                            ctx.lineTo(badgeX + badgeW - r, badgeY);
+                            ctx.quadraticCurveTo(badgeX + badgeW, badgeY, badgeX + badgeW, badgeY + r);
+                            ctx.lineTo(badgeX + badgeW, badgeY + badgeH - r);
+                            ctx.quadraticCurveTo(badgeX + badgeW, badgeY + badgeH, badgeX + badgeW - r, badgeY + badgeH);
+                            ctx.lineTo(badgeX + r, badgeY + badgeH);
+                            ctx.quadraticCurveTo(badgeX, badgeY + badgeH, badgeX, badgeY + badgeH - r);
+                            ctx.lineTo(badgeX, badgeY + r);
+                            ctx.quadraticCurveTo(badgeX, badgeY, badgeX + r, badgeY);
+                            ctx.closePath();
+                            ctx.fillStyle = 'rgba(255, 255, 255, 0)';
+                            ctx.fill();
+                            ctx.strokeStyle = isLightMode ? 'rgba(10,10,30,0.7)' : 'rgba(255, 255, 255, 0.5)';
+                            ctx.lineWidth = 1.5;
+                            ctx.stroke();
 
-        function drawNumbers(ctx, centerX, centerY, radius, scale = 1) {
-            const startAngle = Math.PI * 0.75;
-            const endAngle = Math.PI * 2.25;
-            const numbers = [0, 20, 40, 60, 80, 100, 120];
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            for (let i = 0; i < numbers.length; i++) {
-                const angle = startAngle + (endAngle - startAngle) * (numbers[i] / 120);
-                const textRadius = radius - (52 * scale);
-                let x = centerX + textRadius * Math.cos(angle);
-                let y = centerY + textRadius * Math.sin(angle);
-                const glowGradient = ctx.createRadialGradient(x, y, 0, x, y, 15);
-                glowGradient.addColorStop(0, 'rgba(100, 150, 255, 0.4)');
-                glowGradient.addColorStop(0.5, 'rgba(100, 150, 255, 0.2)');
-                glowGradient.addColorStop(1, 'rgba(100, 150, 255, 0)');
-                ctx.fillStyle = glowGradient;
-                ctx.fillRect(x - 15, y - 15, 30, 30);
-                    ctx.fillStyle = document.body.classList.contains('light-mode')
-        ? 'rgba(20, 20, 40, 0.9)'
-        : 'rgba(255, 255, 255, 0.9)';
-                ctx.font = `bold ${9 * scale}px Arial`;
-                ctx.fillText(numbers[i], x, y);
-            }
-        }
+                            // Teks label di dalam kotak
+                ctx.fillStyle = isLightMode ? '#0a0a1e' : '#ffffff';
+                ctx.font = `bold ${badgeFontSize}px "DIN Pro", Verdana, sans-serif`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(label, cx, badgeY + badgeH / 2);
+                            ctx.restore();
 
-        function drawNeedle(ctx, centerX, centerY, length, percentage, scale = 1) {
-            const startAngle = Math.PI * 0.75;
-            const endAngle = Math.PI * 2.25;
-            const cappedPercentage = Math.min(percentage, 120);
-            const angle = startAngle + (endAngle - startAngle) * (cappedPercentage / 120);
-            const needleX = centerX + length * Math.cos(angle);
-            const needleY = centerY + length * Math.sin(angle);
-            // Shadow
-            ctx.beginPath();
-            ctx.moveTo(centerX + 2, centerY + 2);
-            ctx.lineTo(needleX + 2, needleY + 2);
-            ctx.strokeStyle = 'rgba(0, 0, 0, 0.4)';
-            ctx.lineWidth = 6;
-            ctx.stroke();
-            // Needle putih
-            ctx.beginPath();
-            ctx.moveTo(centerX, centerY);
-            ctx.lineTo(needleX, needleY);
-                    const isLight = document.body.classList.contains('light-mode');
-        ctx.strokeStyle = isLight ? 'rgba(20, 20, 40, 0.9)' : 'rgba(255, 255, 255, 0.95)';
-            ctx.lineWidth = 3;
-            ctx.lineCap = 'round';
-            ctx.stroke();
-        }
 
-        function renderDefectBar(containerId, defectsByCategory) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            const sorted = [...defectsByCategory].sort((a, b) => b.count - a.count);
-            const maxVal = Math.max(...sorted.map(d => d.count), 1);
-            container.innerHTML = '';
-            sorted.forEach(d => {
-                const pct = (d.count / maxVal) * 100;
-                const row = document.createElement('div');
-                row.className = 'defect-bar-row';
-                row.innerHTML = `
-                    <div class="defect-bar-label">${d.category}</div>
-                    <div class="defect-bar-track">
-                        <div class="defect-bar-fill" style="width:${pct}%"></div>
-                    </div>
-                    <span class="defect-bar-value" style="position:static; transform:none; font-size:0.85rem; min-width:35px; text-align:right;">${pct.toFixed(0)}%</span>
-                `;
-                container.appendChild(row);
-            });
-        }
+                            return null;
 
-        function setDate() {
-            const dateElement = document.getElementById('current-date');
-            const now = new Date();
-            const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-            const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-            const formattedDate = `${weekdays[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-            dateElement.textContent = formattedDate;
-        }
+                        }
 
-        function drawLossTimeMarkers(trackId, hourlyEvents, totalMinutesInTimeline) {
-            const trackElement = document.getElementById(trackId);
-            if (!trackElement || !hourlyEvents) return;
-            trackElement.querySelectorAll('.loss-marker').forEach(marker => marker.remove());
-            if (totalMinutesInTimeline <= 0) return;
-            for (const hour in hourlyEvents) {
-                if (hourlyEvents.hasOwnProperty(hour)) {
-                    hourlyEvents[hour].forEach(event => {
-                        const startOffsetMinutes = ((parseInt(hour) - 7) * 60) + event.startMinute;
+                        function renderDefectBar(containerId, defectsByCategory) {
+                    const container = document.getElementById(containerId);
+                    if (!container) return;
+                    const sorted = [...defectsByCategory].sort((a, b) => b.count - a.count);
+                    const total = sorted.reduce((sum, d) => sum + d.count, 0);  // ← total semua defect
+                    container.innerHTML = '';
+                    sorted.forEach(d => {
+                        const pct = total > 0 ? (d.count / total) * 100 : 0;  // ← proporsional terhadap total
+                        const row = document.createElement('div');
+                        row.className = 'defect-bar-row';
+                        row.innerHTML = `
+                            <div class="defect-bar-label">${d.category}</div>
+                            <div class="defect-bar-track">
+                                <div class="defect-bar-fill" style="width:${pct}%"></div>
+                            </div>
+                            <span class="defect-bar-value" style="position:static; transform:none; font-size:0.85rem; min-width:35px; text-align:right;">${pct.toFixed(0)}%</span>
+                        `;
+                        container.appendChild(row);
+                    });
+                }
+
+                function setDate() {
+                    const dateElement = document.getElementById('current-date');
+                    const now = new Date();
+                    const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+                    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+                    const formattedDate = `${weekdays[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                    dateElement.textContent = formattedDate;
+                }
+
+                function drawLossTimeMarkers(trackId, hourlyEvents, totalMinutesInTimeline) {
+                    const trackElement = document.getElementById(trackId);
+                    if (!trackElement || !hourlyEvents) return;
+                    trackElement.querySelectorAll('.loss-marker').forEach(marker => marker.remove());
+                    if (totalMinutesInTimeline <= 0) return;
+                    for (const hour in hourlyEvents) {
+                        if (hourlyEvents.hasOwnProperty(hour)) {
+                            hourlyEvents[hour].forEach(event => {
+                                const startOffsetMinutes = ((parseInt(hour) - 7) * 60) + event.startMinute;
+                                const leftPercent = (startOffsetMinutes / totalMinutesInTimeline) * 100;
+                                const widthPercent = (event.durationMinutes / totalMinutesInTimeline) * 100;
+                                if (leftPercent + widthPercent <= 100) {
+                                    const marker = document.createElement('div');
+                                    marker.className = 'loss-marker';
+                                    marker.style.left = `${leftPercent}%`;
+                                    marker.style.width = `${widthPercent}%`;
+                                    trackElement.appendChild(marker);
+                                }
+                            });
+                        }
+                    }
+                }
+
+                function drawBreakTimeMarkers(trackId, breakTimes, totalMinutesInTimeline) {
+                    const trackElement = document.getElementById(trackId);
+                    if (!trackElement || !breakTimes) return;
+                    trackElement.querySelectorAll('.break-marker').forEach(marker => marker.remove());
+                    if (totalMinutesInTimeline <= 0) return;
+                    const timelineStartHour = 7;
+                    breakTimes.forEach(breakTime => {
+                        const startParts = breakTime.start.split(':').map(Number);
+                        const endParts = breakTime.end.split(':').map(Number);
+                        const startTotalMinutes = startParts[0] * 60 + startParts[1];
+                        const endTotalMinutes = endParts[0] * 60 + endParts[1];
+                        const startOffsetMinutes = startTotalMinutes - (timelineStartHour * 60);
+                        const durationMinutes = endTotalMinutes - startTotalMinutes;
+                        if (durationMinutes <= 0) return;
                         const leftPercent = (startOffsetMinutes / totalMinutesInTimeline) * 100;
-                        const widthPercent = (event.durationMinutes / totalMinutesInTimeline) * 100;
+                        const widthPercent = (durationMinutes / totalMinutesInTimeline) * 100;
                         if (leftPercent + widthPercent <= 100) {
                             const marker = document.createElement('div');
-                            marker.className = 'loss-marker';
+                            marker.className = 'break-marker';
                             marker.style.left = `${leftPercent}%`;
                             marker.style.width = `${widthPercent}%`;
                             trackElement.appendChild(marker);
                         }
                     });
                 }
-            }
-        }
 
-        function drawBreakTimeMarkers(trackId, breakTimes, totalMinutesInTimeline) {
-            const trackElement = document.getElementById(trackId);
-            if (!trackElement || !breakTimes) return;
-            trackElement.querySelectorAll('.break-marker').forEach(marker => marker.remove());
-            if (totalMinutesInTimeline <= 0) return;
-            const timelineStartHour = 7;
-            breakTimes.forEach(breakTime => {
-                const startParts = breakTime.start.split(':').map(Number);
-                const endParts = breakTime.end.split(':').map(Number);
-                const startTotalMinutes = startParts[0] * 60 + startParts[1];
-                const endTotalMinutes = endParts[0] * 60 + endParts[1];
-                const startOffsetMinutes = startTotalMinutes - (timelineStartHour * 60);
-                const durationMinutes = endTotalMinutes - startTotalMinutes;
-                if (durationMinutes <= 0) return;
-                const leftPercent = (startOffsetMinutes / totalMinutesInTimeline) * 100;
-                const widthPercent = (durationMinutes / totalMinutesInTimeline) * 100;
-                if (leftPercent + widthPercent <= 100) {
-                    const marker = document.createElement('div');
-                    marker.className = 'break-marker';
-                    marker.style.left = `${leftPercent}%`;
-                    marker.style.width = `${widthPercent}%`;
-                    trackElement.appendChild(marker);
-                }
-            });
-        }
-
-        function updateAssemblyTimeline(lineId, lossData) {
-            const trackElement = document.getElementById(`timeline-track-${lineId}`);
-            const progressElement = document.getElementById(`timeline-progress-${lineId}`);
-            const minutesContainer = document.getElementById(`timeline-minutes-${lineId}`);
-            const hoursElement = document.querySelector(`#timeline-track-${lineId}`)?.closest('.timeline-container')?.querySelector('.timeline-hours') || null;
-            if (!trackElement || !progressElement || !minutesContainer) return;
-            const now = new Date();
-            const startHour = 7;
-            const endOfDayHour = 16;
-            let displayEndHour = now.getHours() + 1;
-            displayEndHour = Math.max(startHour + 1, displayEndHour);
-            displayEndHour = Math.min(displayEndHour, endOfDayHour);
-            const totalMinutesInTimeline = (displayEndHour - startHour) * 60;
-            hoursElement.innerHTML = '';
-            for (let h = startHour; h < displayEndHour; h++) {
-                const hourSpan = document.createElement('span');
-                hourSpan.textContent = `${String(h).padStart(2, '0')}.00`;
-                hoursElement.appendChild(hourSpan);
-            }
-            minutesContainer.innerHTML = '';
-            drawBreakTimeMarkers(`timeline-track-${lineId}`, lossData.breakTimes, totalMinutesInTimeline);
-            drawLossTimeMarkers(`timeline-track-${lineId}`, lossData.hourlyEvents, totalMinutesInTimeline);
-            const timelineStart = new Date(now);
-            timelineStart.setHours(startHour, 0, 0, 0);
-            let elapsedMillis = now - timelineStart;
-            const totalDurationMillis = totalMinutesInTimeline * 60 * 1000;
-            elapsedMillis = Math.max(0, Math.min(elapsedMillis, totalDurationMillis));
-            const progressPercent = (totalDurationMillis > 0) ? (elapsedMillis / totalDurationMillis) * 100 : 0;
-            progressElement.style.width = `${progressPercent}%`;
-        }
-
-        function getRowClass(oee, oratio, ability, quality) {
-            const minVal = Math.min(parseFloat(oee), oratio, ability, quality);
-            if (minVal < 80) return 'row-red';
-            if (minVal < 85) return 'row-yellow';
-            return 'row-green';
-        }
-
-        async function updateMachineEfficiency() {
-            const apiUrl = '/Home/GetMachineEfficiencyData';
-            const machineMapping = {
-                'thtn': '300TN', 'twt': '200T', 'thto': '400T', 'ota': '110T Amada',
-                'otb': '110T Komatsu', 'sftf': 'SF 250', 'fez': 'FIX 80', 'fts': 'FIX 36',
-                'eky': 'Kyoshin 6.35', 'elc': 'Li-chin', 'hpn': '14 Row', 'hpo': '7 Row'
-            };
-            const balloonMapping = {
-                'thtn': 'machine-300t-new', 'twt': 'machine-200t', 'thto': 'machine-400t', 'ota': 'machine-110t-amada',
-                'otb': 'machine-110t-komatsu', 'sftf': 'machine-sf-250', 'fez': 'machine-fix-80', 'fts': 'machine-fix-36',
-                'eky': 'machine-kyoshin', 'elc': 'machine-li-chin', 'hpn': 'machine-14-row', 'hpo': 'machine-7-row'
-            };
-            try {
-                const response = await fetch(apiUrl);
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                const apiData = await response.json();
-                const dataMap = new Map(apiData.map(item => [item.tagName, item.value]));
-                const tableBody = document.querySelector('.machine-efficiency-table tbody');
-                tableBody.innerHTML = '';
-                let index = 1;
-                for (const [prefix, machineName] of Object.entries(machineMapping)) {
-                    const oeeValue = dataMap.get(`${prefix}Oee`) || 0;
-                    const operatingRatioValue = dataMap.get(`${prefix}Efficiency`) || 0;
-                    const abilityValue = dataMap.get(`${prefix}Quantity`) || 0;
-                    const qualityValue = dataMap.get(`${prefix}Quality`) || 0;
-                    const oee = (oeeValue / 10).toFixed(0);
-                    const operatingRatioPercent = operatingRatioValue * 0.1;
-                    const abilityPercent = abilityValue * 0.1;
-                    const qualityPercent = qualityValue * 0.1;
-                    const balloonId = balloonMapping[prefix];
-                    const balloonElement = document.getElementById(balloonId);
-                    const isAlert = oee < 80 || operatingRatioPercent < 80 || abilityPercent < 80 || qualityPercent < 80;
-                    if (balloonElement) {
-                        const detailsContainer = balloonElement.querySelector('.balloon-details');
-                        if (isAlert) {
-                            balloonElement.classList.add('alert-balloon');
-                            let reasons = [];
-                            if (oee < 80) reasons.push(`OEE: <b>${oee}%</b>`);
-                            if (operatingRatioPercent < 80) reasons.push(`OR: <b>${operatingRatioPercent.toFixed(0)}%</b>`);
-                            if (abilityPercent < 80) reasons.push(`Ability: <b>${abilityPercent.toFixed(0)}%</b>`);
-                            if (qualityPercent < 80) reasons.push(`Quality: <b>${qualityPercent.toFixed(0)}%</b>`);
-                            if (detailsContainer) detailsContainer.innerHTML = `${reasons.join('<br>')}`;
-                            alertDetails.set(balloonId, { type: 'machine', targetId: `row-${prefix}` });
-                        } else {
-                            balloonElement.classList.remove('alert-balloon');
-                            balloonElement.classList.remove('expanded');
-                            if (detailsContainer) detailsContainer.innerHTML = '';
-                            alertDetails.delete(balloonId);
-                        }
+                function updateAssemblyTimeline(lineId, lossData) {
+                    const trackElement = document.getElementById(`timeline-track-${lineId}`);
+                    const progressElement = document.getElementById(`timeline-progress-${lineId}`);
+                    const minutesContainer = document.getElementById(`timeline-minutes-${lineId}`);
+                    const hoursElement = document.querySelector(`#timeline-track-${lineId}`).closest('.timeline-container').querySelector('.timeline-hours');
+                    if (!trackElement || !hoursElement || !progressElement || !minutesContainer) return;
+                    const now = new Date();
+                    const startHour = 7;
+                    const endOfDayHour = 16;
+                    let displayEndHour = now.getHours() + 1;
+                    displayEndHour = Math.max(startHour + 1, displayEndHour);
+                    displayEndHour = Math.min(displayEndHour, endOfDayHour);
+                    const totalMinutesInTimeline = (displayEndHour - startHour) * 60;
+                    hoursElement.innerHTML = '';
+                    for (let h = startHour; h < displayEndHour; h++) {
+                        const hourSpan = document.createElement('span');
+                        hourSpan.textContent = `${String(h).padStart(2, '0')}.00`;
+                        hoursElement.appendChild(hourSpan);
                     }
-                    const row = document.createElement('tr');
-                    row.id = `row-${prefix}`;
-                    row.className = getRowClass(oee, operatingRatioPercent, abilityPercent, qualityPercent);
-                    row.innerHTML = `
-                        <td>${index}</td>
-                        <td><span class="status-dot"></span>${machineName}</td>
-                        <td>${oee}</td>
-                        <td>${operatingRatioPercent.toFixed(0)}</td>
-                        <td>${abilityPercent.toFixed(0)}</td>
-                        <td>${qualityPercent.toFixed(0)}</td>
-                    `;
-                    tableBody.appendChild(row);
-                    index++;
+                    minutesContainer.innerHTML = '';
+                    drawBreakTimeMarkers(`timeline-track-${lineId}`, lossData.breakTimes, totalMinutesInTimeline);
+                    drawLossTimeMarkers(`timeline-track-${lineId}`, lossData.hourlyEvents, totalMinutesInTimeline);
+                    const timelineStart = new Date(now);
+                    timelineStart.setHours(startHour, 0, 0, 0);
+                    let elapsedMillis = now - timelineStart;
+                    const totalDurationMillis = totalMinutesInTimeline * 60 * 1000;
+                    elapsedMillis = Math.max(0, Math.min(elapsedMillis, totalDurationMillis));
+                    const progressPercent = (totalDurationMillis > 0) ? (elapsedMillis / totalDurationMillis) * 100 : 0;
+                    progressElement.style.width = `${progressPercent}%`;
                 }
-            } catch (error) {
-                console.error("Could not fetch machine efficiency data:", error);
-                const tableBody = document.querySelector('.machine-efficiency-table tbody');
-                const machines = ['300TN', '200T', '400T', '110T Amada', '110T Komatsu', 'SF 250', 'FIX 80', 'FIX 36', 'Kyoshin 6.35', 'Li-chin', '14 Row', '7 Row'];
-                tableBody.innerHTML = machines.map((name, i) => `
-                    <tr>
-                        <td>${i + 1}</td>
-                        <td>${name}</td>
-                        <td>-</td><td>-</td><td>-</td><td>-</td>
-                    </tr>
-                `).join('');
-            }
-        }
+
+                function getRowClass(oee, oratio, ability, quality) {
+                    const minVal = Math.min(parseFloat(oee) || 0, parseFloat(oratio) || 0, parseFloat(ability) || 0, parseFloat(quality) || 0);
+                    if (minVal < 80) return 'row-red';
+                    if (minVal < 85) return 'row-yellow';
+                    return 'row-green';
+                }
+
+                // ═══════════════════════════════════════════════════════════════
+                // ✅ UPDATE: Ambil nama mesin LANGSUNG dari DATABASE
+                // ═══════════════════════════════════════════════════════════════
+                async function updateMachineEfficiency() {
+                    try {
+                        const today = new Date();
+                        const month = today.getMonth() + 1;
+                        const year = today.getFullYear();
+
+                        // ✓ STEP 1: Ambil list nama mesin DISTINCT dari DB
+                        const machineNamesRes = await fetch('/Home/GetMachineNamesFromDB');
+                        if (!machineNamesRes.ok) throw new Error(`Failed to fetch machine names: ${machineNamesRes.status}`);
+
+                        const machineNamesData = await machineNamesRes.json();
+                        const machineNamesFromDB = machineNamesData.data || [];
+
+                        console.log('[✓] Machine names dari DB:', machineNamesFromDB);
+
+                        // ✓ STEP 2: Ambil data efficiency dari DB
+                        const res = await fetch(`/Home/GetMachineEfficiencyFromDB?month=${month}&year=${year}`);
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                        const responseJson = await res.json();
+                        const dbData = responseJson.data || responseJson;
+
+                        if (!Array.isArray(dbData)) {
+                            console.error('Data bukan array:', dbData);
+                            throw new Error('Invalid data format');
+                        }
+
+                        console.log('[✓] Efficiency data:', dbData);
+
+                        // ✓ STEP 3: Buat Map dari efficiency data
+                        const dbMap = new Map();
+                        dbData.forEach(d => dbMap.set(d.machineName.toLowerCase().trim(), d));
+
+                        const tableBody = document.querySelector('.machine-efficiency-table tbody');
+                        tableBody.innerHTML = '';
+
+                        // ✓ STEP 4: Render SEMUA machine names dari database
+                        machineNamesFromDB.forEach((machineName, index) => {
+                            const data = dbMap.get(machineName.toLowerCase().trim());
+
+                           const oee = data?.oEE != null ? parseFloat(data.oEE).toFixed(1) + '%' : '-';
+        const or = data?.operatingRatio != null ? parseFloat(data.operatingRatio).toFixed(1) + '%' : '-';
+        const abil = data?.ability != null ? parseFloat(data.ability).toFixed(1) + '%' : '-';
+        const qual = data?.quality != null ? parseFloat(data.quality).toFixed(1) + '%' : '-';
+
+                            const row = document.createElement('tr');
+                            row.id = `row-${index}`;
+                            row.className = getRowClass(oee, or, abil, qual);
+                            row.innerHTML = `
+                                <td>${index + 1}</td>
+                                <td><span class="status-dot"></span>${machineName}</td>
+                                <td>${oee}</td>
+                                <td>${or}</td>
+                                <td>${abil}</td>
+                                <td>${qual}</td>
+                            `;
+                            tableBody.appendChild(row);
+                        });
+
+                        console.log('[✓] Machine Efficiency Update Complete - ' + machineNamesFromDB.length + ' mesin');
+
+                    } catch (error) {
+                        console.error("[❌ Error in updateMachineEfficiency]", error);
+                        const tableBody = document.querySelector('.machine-efficiency-table tbody');
+                        tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px;">Error loading data</td></tr>';
+                    }
+                }
+                // ═══════════════════════════════════════════════════════════════
 
         async function fetchData() {
             try {
@@ -839,132 +678,132 @@ const startX = balloonRect.left - containerRect.left + balloonRect.width / 2;
                 if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
                 const data = await response.json();
 
-                const displayPlanCU = Math.min(data.lineCU.totalPlan, data.lineCU.dailyPlan);
-                chartCU = createOrUpdateChart('chartCU', chartCU, data.lineCU.totalActual, displayPlanCU, data.lineCU.totalPlan);
-                lastDataCU = { actual: data.lineCU.totalActual, plan: displayPlanCU, totalPlan: data.lineCU.totalPlan };
+                if (data.error) { console.error("Backend Error:", data.error); return; }
 
-                
-                const cuDefectsByCategory = data.lineCU.defectsByCategory || [
-                    {category: 'Preparing', count: 5}, {category: 'Gas Leak', count: 3},
-                    {category: 'Running', count: 8}, {category: 'Inner', count: 2},
-                    {category: 'Final', count: 4}, {category: 'Detail', count: 1}
-                ];
-                renderDefectBar('defect-bar-cu', cuDefectsByCategory);
-                const totalDefectsCU = cuDefectsByCategory.reduce((sum, d) => sum + d.count, 0);
-                const qualityRateCU = data.lineCU.totalActual > 0 ? ((data.lineCU.totalActual - totalDefectsCU) / data.lineCU.totalActual * 100) : 100;
-                document.getElementById('quality-percent-cu').textContent = qualityRateCU.toFixed(0);
-                document.getElementById('defect-count-cu').textContent = totalDefectsCU;
-                
-                const lossTimeCU = data.lossTimeCU || {};
+                // ✅ Ganti lineCU → lineFinal
+                const lineFinal   = data.lineFinal   || data.LineFinal   || {};
+                const lossTimeFinal = data.lossTimeFinal || data.LossTimeFinal || {};
 
-                document.getElementById('cu-working-time').textContent = lossTimeCU.workingTime ?? 0;
-                document.getElementById('cu-loss-time').textContent = lossTimeCU.lossTime ?? 0;
-                document.getElementById('cu-load-time').textContent = lossTimeCU.loadTime ?? 0;
-                        console.log('lossTimeCU:', JSON.stringify(lossTimeCU));
-        if (lossTimeCU && Object.keys(lossTimeCU).length > 0) updateAssemblyTimeline('cu', lossTimeCU);
-                
+                const totalActual = lineFinal.totalActual ?? 0;
+                const totalPlan   = lineFinal.totalPlan   ?? 0;
+                const dailyPlan   = lineFinal.dailyPlan   ?? 0;
+                const displayPlan = Math.min(totalPlan, dailyPlan);
+
+                chartCU = createOrUpdateChart('chartCU', chartCU, totalActual, displayPlan, dailyPlan);
+                lastDataCU = { actual: totalActual, plan: displayPlan, maxPlan: dailyPlan };
+                document.getElementById('total-plan-display-cu').textContent = dailyPlan.toLocaleString('id-ID');
+
+                // ── Defect ──
+                const defectsByCategory = data.defectsByCategory || data.DefectsByCategory || [];
+                renderDefectBar('defect-bar-cu', defectsByCategory);
+                const totalDefects  = defectsByCategory.reduce((sum, d) => sum + d.count, 0);
+                const qualityRate   = totalActual > 0 ? ((totalActual - totalDefects) / totalActual * 100) : 100;
+                document.getElementById('quality-percent-cu').textContent = qualityRate.toFixed(0);
+                document.getElementById('defect-count-cu').textContent    = totalDefects;
+
+                // ── Loss Time ──
+                document.getElementById('cu-working-time').textContent = lossTimeFinal.workingTime ?? 0;
+                document.getElementById('cu-loss-time').textContent    = lossTimeFinal.lossTime    ?? 0;
+                document.getElementById('cu-load-time').textContent    = lossTimeFinal.loadTime    ?? 0;
+                if (lossTimeFinal && Object.keys(lossTimeFinal).length > 0)
+                    updateAssemblyTimeline('cu', lossTimeFinal);
+
+                // ── Alert balloon ──
+                const marker = document.getElementById('Final');
+                if (!marker) return;
+                const cuDetailsContainer = marker.querySelector('.balloon-details');
                 const now = new Date();
-                const outdoorMarker = document.getElementById('outdoor-unit-marker');
                 const middayAlertTime = new Date(now); middayAlertTime.setHours(12, 0, 0, 0);
-                const finalAlertTime = new Date(now); finalAlertTime.setHours(15, 40, 0, 0);
+                const finalAlertTime  = new Date(now); finalAlertTime.setHours(15, 40, 0, 0);
 
-                // CU alerts
-                const cuDetailsContainer = outdoorMarker.querySelector('.balloon-details');
-                let cuAlertReasons = [], cuTargetIds = [];
-                const cuMiddayCondition = (now >= middayAlertTime && data.lineCU.totalActual < (data.lineCU.totalPlan / 2));
-                const cuFinalCondition = (now >= finalAlertTime && (data.lineCU.dailyPlan - data.lineCU.totalActual) > 100);
-                const cuWorkingTime = parseFloat(data.lossTimeCU.workingTime) || 0;
-                const cuLoadTime = parseFloat(data.lossTimeCU.loadTime) || 0;
-                const cuLoadTimeRatio = cuWorkingTime > 0 ? (cuLoadTime / cuWorkingTime) * 100 : 100;
-                if (cuMiddayCondition || cuFinalCondition) {
-                    cuAlertReasons.push(cuMiddayCondition ? 'Midday production achievement was below target.' : 'The end-of-day production deficit exceeded 100 units.');
-                    cuTargetIds.push('assembly-achievement-card');
-                }
-                if (cuLoadTimeRatio < 80) {
-                    cuAlertReasons.push(`Working time efficiency below 80% (<b>${cuLoadTimeRatio.toFixed(0)}%</b>).`);
-                    cuTargetIds.push('assembly-loss-time-card');
-                }
-                if (cuAlertReasons.length > 0) {
-                    outdoorMarker.classList.add('alert-balloon');
-                    if (cuDetailsContainer) cuDetailsContainer.innerHTML = `<strong>Reason:</strong><br>${cuAlertReasons.join('<br>')}`;
-                    alertDetails.set('outdoor-unit-marker', { type: 'assembly', targets: [...new Set(cuTargetIds)] });
+                let alertReasons = [], targetIds = [];
+                if (now >= middayAlertTime && totalActual < (totalPlan / 2))
+                    { alertReasons.push('Midday production achievement was below target.'); targetIds.push('assembly-achievement-card'); }
+                if (now >= finalAlertTime && (dailyPlan - totalActual) > 100)
+                    { alertReasons.push('End-of-day production deficit exceeded 100 units.'); targetIds.push('assembly-achievement-card'); }
+
+                const workingTime    = parseFloat(lossTimeFinal.workingTime) || 0;
+                const loadTime       = parseFloat(lossTimeFinal.loadTime)    || 0;
+                const loadTimeRatio  = workingTime > 0 ? (loadTime / workingTime) * 100 : 100;
+                if (loadTimeRatio < 80)
+                    { alertReasons.push(`Working time efficiency below 80% (<b>${loadTimeRatio.toFixed(0)}%</b>).`); targetIds.push('assembly-loss-time-card'); }
+
+                if (alertReasons.length > 0) {
+                    marker.classList.add('alert-balloon');
+                    if (cuDetailsContainer) cuDetailsContainer.innerHTML = `<strong>Reason:</strong><br>${alertReasons.join('<br>')}`;
+                    alertDetails.set('Final', { type: 'assembly', targets: [...new Set(targetIds)] });
                 } else {
-                    outdoorMarker.classList.remove('alert-balloon', 'expanded');
+                    marker.classList.remove('alert-balloon', 'expanded');
                     if (cuDetailsContainer) cuDetailsContainer.innerHTML = '';
-                    alertDetails.delete('outdoor-unit-marker');
+                    alertDetails.delete('Final');
                 }
 
             } catch (error) { console.error("Could not fetch data:", error); }
         }
 
                 function toggleTheme() {
-            const body = document.body;
-            const btn = document.getElementById('theme-toggle');
-            if (body.classList.contains('light-mode')) {
-                body.classList.remove('light-mode');
-                btn.textContent = '🌙 Dark';
-                localStorage.setItem('theme', 'dark');
-                // Kembalikan warna putih
-                document.getElementById('map-label').style.color = '#fff';
-                document.getElementById('map-label').style.textShadow = '0 1px 4px rgba(0,0,0,0.8)';
-            } else {
-                body.classList.add('light-mode');
-                btn.textContent = '☀️ Light';
-                localStorage.setItem('theme', 'light');
-                // Ganti ke warna gelap
-                document.getElementById('map-label').style.color = '#1a1a2e';
-                document.getElementById('map-label').style.textShadow = '0 1px 3px rgba(255,255,255,0.3)';
-            }
-            createOrUpdateChart('chartCU', null, lastDataCU.actual, lastDataCU.plan, lastDataCU.totalPlan);
-        }
+                    const body = document.body;
+                    const btn = document.getElementById('theme-toggle');
+                    if (body.classList.contains('light-mode')) {
+                        body.classList.remove('light-mode');
+                        btn.textContent = '🌙 Dark';
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        body.classList.add('light-mode');
+                        btn.textContent = '☀️ Light';
+                        localStorage.setItem('theme', 'light');
+                    }
+                    createOrUpdateChart('chartCU', null, lastDataCU.actual, lastDataCU.plan, lastDataCU.maxPlan);
+                }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            setDate();
-            setInterval(setDate, 1000);
-            drawConnectorLines();
-            fetchData();
-            updateMachineEfficiency();
-            setInterval(() => {
-                fetchData();
-                updateMachineEfficiency();
-            }, 5000);
+                        document.addEventListener('DOMContentLoaded', () => {
+                            setDate();
+                            setInterval(setDate, 1000);
+                            drawConnectorLines();
+                            fetchData();
+                            updateMachineEfficiency();
+                            setInterval(() => {
+                                fetchData();
+                                updateMachineEfficiency();
+                            }, 5000);
 
-            window.addEventListener('resize', drawConnectorLines);
+                            window.addEventListener('resize', drawConnectorLines);
 
-            const achievementCard = document.getElementById('assembly-achievement-card');
-            if (achievementCard) {
-                        new ResizeObserver(() => {
-            createOrUpdateChart('chartCU', null, lastDataCU.actual, lastDataCU.plan, lastDataCU.totalPlan);
-        }).observe(achievementCard);
-            }
+                            const wrapperCU = document.getElementById('chartCU')?.parentElement;
 
-            const mapCard = document.querySelector('.map-card');
-            if (mapCard) {
-                new ResizeObserver(() => { drawConnectorLines(); }).observe(mapCard);
-            }
+                            const chartResizeObserver = new ResizeObserver(() => {
+                                createOrUpdateChart('chartCU', null, lastDataCU.actual, lastDataCU.plan, lastDataCU.maxPlan);
+                            });
 
-            const leftColumn = document.querySelector('.left-column');
-            leftColumn.addEventListener('click', (event) => {
-                const balloon = event.target.closest('.info-balloon');
-                if (balloon && balloon.classList.contains('alert-balloon')) {
-                    const isAlreadyExpanded = balloon.classList.contains('expanded');
-                    document.querySelectorAll('.info-balloon.expanded').forEach(b => {
-                        if (b !== balloon) b.classList.remove('expanded');
-                    });
-                    balloon.classList.toggle('expanded');
-                    if (!isAlreadyExpanded) {
-                        const details = alertDetails.get(balloon.id);
-                        if (details) {
-                            if (details.type === 'machine') {
-                                scrollToTarget(details.targetId);
-                            } else if (details.type === 'assembly' && Array.isArray(details.targets)) {
-                                details.targets.forEach(targetId => highlightTarget(targetId));
+                            if (wrapperCU) chartResizeObserver.observe(wrapperCU);
+
+                    const mapCard = document.querySelector('.map-card');
+                    if (mapCard) {
+                        new ResizeObserver(() => { drawConnectorLines(); }).observe(mapCard);
+                    }
+
+                    const leftColumn = document.querySelector('.left-column');
+                    leftColumn.addEventListener('click', (event) => {
+                        const balloon = event.target.closest('.info-balloon');
+                        if (balloon && balloon.classList.contains('alert-balloon')) {
+                            const isAlreadyExpanded = balloon.classList.contains('expanded');
+                            document.querySelectorAll('.info-balloon.expanded').forEach(b => {
+                                if (b !== balloon) b.classList.remove('expanded');
+                            });
+                            balloon.classList.toggle('expanded');
+                            if (!isAlreadyExpanded) {
+                                const details = alertDetails.get(balloon.id);
+                                if (details) {
+                                    if (details.type === 'machine') {
+                                        scrollToTarget(details.targetId);
+                                    } else if (details.type === 'assembly' && Array.isArray(details.targets)) {
+                                        details.targets.forEach(targetId => highlightTarget(targetId));
+                                    }
+                                }
                             }
                         }
-                    }
-                }
-            });
-        });
+                    });
+                });
     </script>
 </body>
 </html>

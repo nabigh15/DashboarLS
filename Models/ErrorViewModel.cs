@@ -1,4 +1,4 @@
-namespace DashboardAC_1._0.Models
+namespace DashboardLS_1._0.Models
 {
     public class ErrorViewModel
     {
